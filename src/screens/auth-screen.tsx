@@ -52,7 +52,7 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                       id="login-email"
                       type="email"
                       placeholder="you@example.com"
-                      autoComplete="email"
+                      autoComplete="username"
                     />
                   </Field>
                   <Field>
@@ -85,7 +85,11 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                 <FieldGroup>
                   <Field>
                     <FieldLabel htmlFor="signup-name">氏名</FieldLabel>
-                    <Input id="signup-name" placeholder="山田 太郎" />
+                    <Input
+                      id="signup-name"
+                      placeholder="山田 太郎"
+                      autoComplete="name"
+                    />
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="signup-email">

@@ -121,9 +121,30 @@ export function AppShell({
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
   // ⌘K(Mac)/ Ctrl+K(Windows/Linux)でコマンドパレットを開くグローバルショートカット。
+  // macOSのCocoaテキスト編集キーバインドでは Ctrl+K が「行末まで削除」に割り当てられているため、
+  // 編集可能要素(input/textarea/select/contentEditable)にフォーカスがある場合、
+  // Ctrl+K はネイティブ動作に委ね、アプリのショートカットとしては発火させない。
+  // Cmd+K(metaKey)はどこでも安全なアプリショートカットとして扱う。
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
+      if (event.key.toLowerCase() !== "k") {
+        return;
+      }
+
+      if (event.ctrlKey && !event.metaKey) {
+        const target = event.target;
+        const isEditableElement =
+          target instanceof HTMLElement &&
+          (target instanceof HTMLInputElement ||
+            target instanceof HTMLTextAreaElement ||
+            target instanceof HTMLSelectElement ||
+            target.isContentEditable);
+        if (isEditableElement) {
+          return;
+        }
+      }
+
+      if (event.metaKey || event.ctrlKey) {
         event.preventDefault();
         setIsCommandOpen(true);
       }
