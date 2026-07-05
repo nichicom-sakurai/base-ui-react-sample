@@ -1,36 +1,38 @@
 # AGENTS.md
 
-Project-specific operating guide for Codex and Claude Code.
+Codex と Claude Code 向けのプロジェクト固有の運用ガイド。
 
-## Scope
+## 対象範囲
 
-This repository contains workshop instructions, prompts, checks, and lightweight preview assets for a Claude Code x Illustrator x After Effects MCP workflow.
+このリポジトリには、Claude Code x Illustrator x After Effects MCP ワークフロー向けのワークショップ手順、プロンプト、チェック、軽量なプレビュー素材が含まれる。
 
-## Safety Rules
+## 安全に関するルール
 
-- Never store Illustrator MCP authentication keys, Claude MCP tokens, Adobe credentials, private keys, or machine-local absolute paths in tracked files.
-- Do not paste a copied `claude mcp add ...` command into `README.md`, `AGENTS.md`, workshop docs, shell scripts, or prompt files when it contains a token.
-- If a project-scoped MCP configuration is needed, commit only a `.template` file and require users to create their own local `.mcp.json`.
-- Treat Adobe application state as external mutable state. Before changing an Illustrator document or After Effects project, inspect and report the current state, then wait for explicit human approval when the change writes files or modifies the open document.
-- Write generated Illustrator exports only under `assets/exported/` unless the user explicitly approves another path.
-- Write rendered videos only under `dist/video/` unless the user explicitly approves another path.
-- Keep large binaries out of Git by default: `.aep`, `.aepx`, `.mov`, `.mp4`, `.webm`, caches, vendor checkouts, and generated render folders.
+- Illustrator MCP の認証キー、Claude MCP の token、Adobe の認証情報、秘密鍵、マシン固有の absolute path を追跡対象ファイルに保存しない。
+- token を含む `claude mcp add ...` コマンドをコピーしたものを `README.md`、`AGENTS.md`、workshop docs、shell script、prompt file に貼り付けない。
+- プロジェクトスコープの MCP 設定が必要な場合は `.template` ファイルのみを commit し、各自でローカルの `.mcp.json` を作成してもらう。
+- Adobe アプリケーションの状態は外部の可変状態として扱う。Illustrator document や After Effects project を変更する前に、現在の状態を確認・報告し、ファイルを書き込む変更や開いている document を変更する変更については、人間による明示的な承認を待つ。
+- 生成した Illustrator の書き出しファイルは、ユーザーが明示的に別のパスを承認しない限り `assets/exported/` 配下にのみ書き込む。
+- 書き出した動画は、ユーザーが明示的に別のパスを承認しない限り `dist/video/` 配下にのみ書き込む。
+- 大きなバイナリはデフォルトで Git から除外する: `.aep`、`.aepx`、`.mov`、`.mp4`、`.webm`、キャッシュ、vendor の checkout、生成された render フォルダ。
 
-## Documentation
+## ドキュメント
 
-- AI-facing instructions such as this file stay in English.
-- Human-facing workshop docs should be written in Japanese.
-- Prefer linking to primary source material in `docs/references/source-links.md` instead of copying external documentation.
-- Keep `docs/workshop/00-plan.md` as the original execution plan snapshot. Add operational updates to the focused workshop docs instead of editing the snapshot for routine progress notes.
+- このファイルを含む AI 向けの指示は日本語で書く。
+- 人間向けの workshop docs も日本語で書く。
+- 外部ドキュメントをコピーするのではなく、`docs/references/source-links.md` の一次情報源へのリンクを優先する。
+- `docs/workshop/00-plan.md` はオリジナルの実行計画のスナップショットとして保持する。日常的な進捗更新でスナップショット自体を編集せず、個別の workshop docs に運用上の更新を追加する。
 
-## Implementation
+## 実装
 
-- This project is based on `bun-ts-template`. Keep Bun, TypeScript, Biome, cspell, lefthook, and mise conventions aligned with the copied template unless the project need is explicit.
-- Add repeatable checks as package scripts or scripts under `scripts/`; avoid ad hoc one-off instructions when they become part of the workshop.
-- Shell scripts must use `set -euo pipefail`, quote variables, and avoid printing secrets.
-- Web preview code should be static and dependency-free unless a real need appears.
+- このプロジェクトは `bun-ts-template` をベースにしている。プロジェクト固有の必要性が明示されない限り、Bun、TypeScript、Biome、cspell、lefthook、mise の規約をコピー元のテンプレートに揃える。
+- 繰り返し行うチェックは package script または `scripts/` 配下のスクリプトとして追加する。workshop の一部になるものに対して、その場限りの手順を避ける。
+- shell script は `set -euo pipefail` を使用し、変数を quote し、secrets を出力しない。
+- `web-preview/`(動画プレビュー用)のコードは、実質的な必要性が生じない限り、依存関係のない静的なものにする。
+- `src/index.tsx` はブラウザ向けの Base UI サンプル画面のエントリで、Vite(`bun run dev` / `bun run build` / `bun run preview`)がビルドを担当する。UI を構築・拡張する際は、デザインの方向性に `frontend-design` skill を、コンポーネント実装に `shadcn` skill(`.claude/skills/shadcn/`)を使い、プリミティブライブラリは Radix UI ではなく Base UI(`components.json` の `base: "base"`)を対象とする。詳細は `.claude/rules/ui-components.md` を参照。
 
-## Verification
+## 検証
 
-- Before claiming repository setup is complete, run `bun install`, `bun run check`, `bunx tsc --noEmit`, and the relevant workshop script checks.
-- If Adobe apps or MCP endpoints are not available in the current environment, report that as an environment blocker instead of claiming the integration was verified.
+- リポジトリのセットアップが完了したと主張する前に、`bun install`、`bun run check`、`bunx tsc --noEmit`、`bun run build`(Vite ビルド)、および関連する workshop script のチェックを実行する。
+- `src/` の UI を変更した場合は、`bun run dev` で dev サーバーを起動し、ブラウザで実際に画面を確認してから完了と報告する。
+- Adobe アプリや MCP endpoint が現在の環境で利用できない場合は、統合を検証済みと主張するのではなく、環境上の制約として報告する。
