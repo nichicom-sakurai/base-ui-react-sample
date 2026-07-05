@@ -1,118 +1,71 @@
-import { StrictMode, useState } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Badge } from "@/components/ui/badge";
-import { Button, type buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Toaster } from "@/components/ui/sonner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import ActionsSection from "@/sections/actions-section";
+import ChartSection from "@/sections/chart-section";
+import ChatSection from "@/sections/chat-section";
+import DataDisplaySection from "@/sections/data-display-section";
+import FeedbackSection from "@/sections/feedback-section";
+import FormsSection from "@/sections/forms-section";
+import LayoutSection from "@/sections/layout-section";
+import NavigationSection from "@/sections/navigation-section";
+import OverlaysSection from "@/sections/overlays-section";
 import "./index.css";
 
-type ButtonVariant = NonNullable<
-  Parameters<typeof buttonVariants>[0]
->["variant"];
-
-const BUTTON_VARIANTS: NonNullable<ButtonVariant>[] = [
-  "default",
-  "secondary",
-  "outline",
-  "ghost",
-  "destructive",
-  "link",
-];
-
-const BADGE_VARIANTS = [
-  "default",
-  "secondary",
-  "outline",
-  "destructive",
+const CATEGORIES = [
+  { value: "actions", label: "アクション", component: ActionsSection },
+  { value: "forms", label: "フォーム", component: FormsSection },
+  { value: "overlays", label: "オーバーレイ", component: OverlaysSection },
+  {
+    value: "navigation",
+    label: "ナビゲーション",
+    component: NavigationSection,
+  },
+  { value: "layout", label: "レイアウト", component: LayoutSection },
+  { value: "data-display", label: "データ表示", component: DataDisplaySection },
+  { value: "feedback", label: "フィードバック", component: FeedbackSection },
+  { value: "chat", label: "チャット", component: ChatSection },
+  { value: "chart", label: "チャート", component: ChartSection },
 ] as const;
 
-const DENSITY_OPTIONS = ["compact", "comfortable", "spacious"] as const;
-type Density = (typeof DENSITY_OPTIONS)[number];
-
 function App() {
-  const [density, setDensity] = useState<Density>("comfortable");
-
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-8">
-      <div className="flex w-full max-w-xl flex-col gap-6">
-        <header className="flex flex-col gap-1">
-          <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            Base UI React Sample
-          </span>
-          <h1 className="text-2xl font-semibold text-foreground">
-            Component showcase
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            @base-ui/react を shadcn CLI
-            経由でラップしたコンポーネントのサンプルです。
-          </p>
-        </header>
+    <TooltipProvider>
+      <main className="min-h-screen bg-background p-8">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+          <header className="flex flex-col gap-1">
+            <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+              Base UI React Sample
+            </span>
+            <h1 className="text-2xl font-semibold text-foreground">
+              Component showcase
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              @base-ui/react を shadcn CLI
+              経由でラップした全コンポーネントのサンプルです。
+            </p>
+          </header>
 
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Buttons</CardTitle>
-            <CardDescription>
-              variant ごとの見た目を並べています
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {BUTTON_VARIANTS.map((variant) => (
-              <Button key={variant} variant={variant}>
-                {variant}
-              </Button>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Badges</CardTitle>
-            <CardDescription>
-              ステータス表示などに使う小さなラベル
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {BADGE_VARIANTS.map((variant) => (
-              <Badge key={variant} variant={variant}>
-                {variant}
-              </Badge>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Toggle group</CardTitle>
-            <CardDescription>
-              選択中の表示密度: <Badge variant="secondary">{density}</Badge>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ToggleGroup
-              value={[density]}
-              onValueChange={(next) => {
-                if (next.length > 0) {
-                  setDensity(next[0] as Density);
-                }
-              }}
-              className="gap-1.5"
-            >
-              {DENSITY_OPTIONS.map((option) => (
-                <ToggleGroupItem key={option} value={option} variant="outline">
-                  {option}
-                </ToggleGroupItem>
+          <Tabs defaultValue="actions">
+            <TabsList className="flex h-auto flex-wrap justify-start gap-1">
+              {CATEGORIES.map((category) => (
+                <TabsTrigger key={category.value} value={category.value}>
+                  {category.label}
+                </TabsTrigger>
               ))}
-            </ToggleGroup>
-          </CardContent>
-        </Card>
-      </div>
-    </main>
+            </TabsList>
+            {CATEGORIES.map((category) => (
+              <TabsContent key={category.value} value={category.value}>
+                <category.component />
+              </TabsContent>
+            ))}
+          </Tabs>
+        </div>
+      </main>
+      <Toaster />
+    </TooltipProvider>
   );
 }
 

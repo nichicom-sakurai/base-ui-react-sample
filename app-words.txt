@@ -12,4 +12,6 @@ Embla
 frontmost
 lefthook
 mise
+sakurai
 TypeScript
+yuki
