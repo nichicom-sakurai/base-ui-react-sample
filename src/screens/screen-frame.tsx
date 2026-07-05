@@ -9,7 +9,7 @@ interface ScreenFrameProps {
 
 export function ScreenFrame({ onBack, children }: ScreenFrameProps) {
   return (
-    <div className="relative min-h-screen bg-background">
+    <div className="fixed inset-0 z-20 overflow-y-auto bg-background">
       <Button
         variant="ghost"
         size="sm"
