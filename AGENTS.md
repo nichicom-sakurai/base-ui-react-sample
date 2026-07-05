@@ -15,6 +15,7 @@ Codex と Claude Code 向けのプロジェクト固有の運用ガイド。
 - 生成した Illustrator の書き出しファイルは、ユーザーが明示的に別のパスを承認しない限り `assets/exported/` 配下にのみ書き込む。
 - 書き出した動画は、ユーザーが明示的に別のパスを承認しない限り `dist/video/` 配下にのみ書き込む。
 - 大きなバイナリはデフォルトで Git から除外する: `.aep`、`.aepx`、`.mov`、`.mp4`、`.webm`、キャッシュ、vendor の checkout、生成された render フォルダ。
+- `ae/`(After Effects 作業メモ)と `assets/`(Illustrator 素材)は、実際にその作業を開始するタイミングで作成するディレクトリである。現状のリポジトリには事前 scaffold せず、必要になった時点でディレクトリと README を作成する。
 
 ## ドキュメント
 

@@ -2,7 +2,7 @@
 
 ```text
 現在の Illustrator ドキュメントから、After Effects 用の素材を書き出してください。
-出力先はこの Git プロジェクト内の assets/exported です。
+出力先はこの Git プロジェクト内の assets/exported です。まだ存在しない場合は作成してください。
 
 要件:
 - 書き出す前に、ファイル名一覧と対象レイヤーの対応表を提示してください。
