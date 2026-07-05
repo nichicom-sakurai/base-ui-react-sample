@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import AuthScreen from "./auth-screen";
+import BillingScreen from "./billing-screen";
 import DashboardScreen from "./dashboard-screen";
 import ListDetailScreen from "./list-detail-screen";
 import ResourceFormScreen from "./resource-form-screen";
@@ -60,6 +61,12 @@ export const SCREENS: ScreenDefinition[] = [
     title: "状態画面",
     description: "空状態・404・403・エラーの4バリエーション",
     component: StatusScreens,
+  },
+  {
+    key: "billing",
+    title: "プラン/請求",
+    description: "現在のプラン確認とプラン変更のアプリ内画面",
+    component: BillingScreen,
   },
 ];
 
