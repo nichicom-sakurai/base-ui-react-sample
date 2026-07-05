@@ -71,7 +71,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-const CURRENT_PLAN_ID: PlanId = "starter";
+const INITIAL_PLAN_ID: PlanId = "starter";
 const NEXT_BILLING_DATE = new Date("2026-08-05");
 
 export default function BillingScreen({
@@ -81,15 +81,17 @@ export default function BillingScreen({
   onBack: () => void;
   onNavigate: (key: ScreenKey) => void;
 }) {
-  const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(CURRENT_PLAN_ID);
+  const [currentPlanId, setCurrentPlanId] = useState<PlanId>(INITIAL_PLAN_ID);
+  const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(INITIAL_PLAN_ID);
 
   const currentPlan =
-    PLANS.find((plan) => plan.id === CURRENT_PLAN_ID) ?? PLANS[0];
+    PLANS.find((plan) => plan.id === currentPlanId) ?? PLANS[0];
   const selectedPlan =
     PLANS.find((plan) => plan.id === selectedPlanId) ?? PLANS[0];
-  const isPlanUnchanged = selectedPlanId === CURRENT_PLAN_ID;
+  const isPlanUnchanged = selectedPlanId === currentPlanId;
 
   const handleChangePlan = () => {
+    setCurrentPlanId(selectedPlanId);
     toast.success(`${selectedPlan.name}に変更しました(デモ)`);
   };
 
@@ -169,7 +171,7 @@ export default function BillingScreen({
                           </FieldLabel>
                         </Field>
                         <CardDescription>{plan.description}</CardDescription>
-                        {plan.id === CURRENT_PLAN_ID ? (
+                        {plan.id === currentPlanId ? (
                           <CardAction>
                             <Badge variant="outline">現在のプラン</Badge>
                           </CardAction>
