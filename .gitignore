@@ -7,18 +7,6 @@ node_modules/
 # Bun build output (bun run build)
 dist/
 
-# MCP local config may contain tokens or machine-local paths
-.mcp.json
-
-# Third-party MCP checkouts and Adobe generated artifacts
-vendor/
-*.aep
-*.aepx
-*.mov
-*.mp4
-*.webm
-Adobe After Effects Auto-Save/
-
 # mise machine-local overrides
 mise.local.toml
 .mise.local.toml

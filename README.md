@@ -1,41 +1,39 @@
-# Claude Adobe MCP Workshop
+# Base UI React Sample
 
-Claude Code から Illustrator（Beta）と After Effects を操作し、LP ヒーロー向けの 2D イラスト素材を 5秒ループのモーショングラフィックへ変換するためのワークショップ用リポジトリです。
+Bun + Vite + TypeScript 上で、Tailwind CSS v4 と Base UI(`@base-ui/react`)を shadcn CLI 経由で組み合わせたサンプル画面です。
 
-## 対象者
+## 使用技術
 
-- Adobe Creative Cloud、Illustrator、After Effects の基本操作ができる人
-- Claude Code の MCP 連携を実機で試したい人
-- Web のヒーロー動画素材を安全に生成・書き出ししたい人
-
-## 成果物
-
-- Illustrator から書き出した `svg` / `png` 素材
-- After Effects の composition と作業メモ
-- `webm` / `mov` / `mp4` 書き出し結果
-- Web preview
-- 再現用プロンプト集
+- [Bun](https://bun.sh/) — ランタイム / パッケージマネージャー
+- [Vite](https://vite.dev/) — dev サーバー / ビルド
+- [React](https://react.dev/) + TypeScript
+- [Base UI](https://base-ui.com/) — ヘッドレス UI プリミティブ
+- [shadcn](https://ui.shadcn.com/) — コンポーネントの追加・管理
+- [Tailwind CSS v4](https://tailwindcss.com/) + [Biome](https://biomejs.dev/)
 
 ## セットアップ
 
 ```sh
 mise run bootstrap
-bun run check:env
+bun run dev
 ```
 
-`bun run check:env` は Node.js、npm、Git、Claude Code、Adobe アプリの存在を確認します。MCP token や個人の absolute path は保存しません。
+`bun run dev` で dev サーバーが起動し、ブラウザでコンポーネントのサンプル画面を確認できます。
 
-## 進め方
+## スクリプト
 
-1. `docs/workshop/00-plan.md` で全体計画を確認する。
-2. `docs/setup/` の手順で macOS / Windows と MCP 接続を確認する。
-3. `prompts/illustrator/` のプロンプトで Illustrator 素材を整理・書き出しする。
-4. `prompts/after-effects/` のプロンプトで After Effects の composition と loop motion を作る。
-5. `bun run dev` で起動した画面(LP hero loop preview)で動画の表示を確認する。
+| コマンド | 内容 |
+| --- | --- |
+| `bun run dev` | Vite dev サーバーを起動 |
+| `bun run build` | `dist/web/` に本番バンドルを生成 |
+| `bun run preview` | ビルド済みバンドルをローカルで確認 |
+| `bun run check` / `check:fix` | Biome によるフォーマット・lint |
+| `bun run clean` | `node_modules` / `dist` を削除 |
 
-## 重要なルール
+## コンポーネントの追加
 
-- Illustrator の認証キー、Claude MCP の token、個人の absolute path は commit しない。
-- `.mcp.json` を使う場合は local file として扱い、共有する場合は `.template` のみ commit する。
-- 大きな動画や After Effects project file は Git ではなく release artifact などで管理する。
-- Adobe アプリへの変更前と書き出し前は、人間が画面で対象を確認する。
+```sh
+bunx --bun shadcn@latest add <component>
+```
+
+詳細は `.claude/rules/ui-components.md` を参照してください。
