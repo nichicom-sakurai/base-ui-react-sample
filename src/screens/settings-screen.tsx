@@ -37,13 +37,14 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { AppShell } from "./app-shell";
+import type { ScreenKey } from "./registry";
 
 export default function SettingsScreen({
   onBack,
   onNavigate,
 }: {
   onBack: () => void;
-  onNavigate: (key: string) => void;
+  onNavigate: (key: ScreenKey) => void;
 }) {
   const [name, setName] = useState("桜井 悠希");
   const [bio, setBio] = useState("");

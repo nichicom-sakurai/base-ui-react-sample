@@ -31,6 +31,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { MEMBER_ROLES, type MemberRole } from "@/lib/member";
 import { AppShell } from "./app-shell";
+import type { ScreenKey } from "./registry";
 
 const ROLE_ITEMS: { label: string; value: MemberRole | null }[] = [
   { label: "ロールを選択してください", value: null },
@@ -42,7 +43,7 @@ export default function ResourceFormScreen({
   onNavigate,
 }: {
   onBack: () => void;
-  onNavigate: (key: string) => void;
+  onNavigate: (key: ScreenKey) => void;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

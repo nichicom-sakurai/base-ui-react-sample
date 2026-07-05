@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/table";
 import { useChartRepaint } from "@/hooks/use-chart-repaint";
 import { AppShell } from "./app-shell";
+import type { ScreenKey } from "./registry";
 
 interface StatCard {
   label: string;
@@ -104,7 +105,7 @@ export default function DashboardScreen({
   onNavigate,
 }: {
   onBack: () => void;
-  onNavigate: (key: string) => void;
+  onNavigate: (key: ScreenKey) => void;
 }) {
   const chartContainerRef = useRef<HTMLDivElement>(null);
 

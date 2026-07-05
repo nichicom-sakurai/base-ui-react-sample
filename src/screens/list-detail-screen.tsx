@@ -63,6 +63,7 @@ import {
 } from "@/components/ui/table";
 import { MEMBER_ROLES, type MemberRole } from "@/lib/member";
 import { AppShell } from "./app-shell";
+import type { ScreenKey } from "./registry";
 
 type MemberStatus = "有効" | "招待中" | "無効";
 
@@ -185,7 +186,7 @@ export default function ListDetailScreen({
   onNavigate,
 }: {
   onBack: () => void;
-  onNavigate: (key: string) => void;
+  onNavigate: (key: ScreenKey) => void;
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<MemberRole | null>(null);

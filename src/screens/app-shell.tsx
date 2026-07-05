@@ -1,12 +1,4 @@
-import {
-  BellIcon,
-  CreditCardIcon,
-  FileTextIcon,
-  LayoutDashboardIcon,
-  LogOutIcon,
-  SettingsIcon,
-  UsersIcon,
-} from "lucide-react";
+import { BellIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Fragment, useEffect, useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -65,25 +57,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-
-export type AppShellNavKey =
-  | "dashboard"
-  | "list"
-  | "form"
-  | "settings"
-  | "billing";
-
-const NAV_ITEMS: {
-  key: AppShellNavKey;
-  label: string;
-  icon: typeof LayoutDashboardIcon;
-}[] = [
-  { key: "dashboard", label: "ダッシュボード", icon: LayoutDashboardIcon },
-  { key: "list", label: "メンバー一覧", icon: UsersIcon },
-  { key: "form", label: "新規作成", icon: FileTextIcon },
-  { key: "settings", label: "設定", icon: SettingsIcon },
-  { key: "billing", label: "プラン/請求", icon: CreditCardIcon },
-];
+import { APP_SHELL_NAV_ITEMS, type ScreenKey } from "./registry";
 
 const NOTIFICATIONS = [
   {
@@ -104,12 +78,12 @@ const NOTIFICATIONS = [
 ];
 
 interface AppShellProps {
-  activeNavKey: AppShellNavKey;
+  activeNavKey: ScreenKey;
   /** 「ギャラリー」に続くパンくずの区間。1画面につき1本の Breadcrumb のみ描画するため、
    *  ページ本文側で別途 Breadcrumb を描画してはならない(例: ["メンバー一覧", "新規作成"])。 */
   breadcrumbs: string[];
   onBack: () => void;
-  onNavigate?: (key: AppShellNavKey) => void;
+  onNavigate?: (key: ScreenKey) => void;
   children: ReactNode;
 }
 
@@ -167,14 +141,14 @@ export function AppShell({
             <SidebarGroupLabel>メニュー</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {NAV_ITEMS.map((item) => (
+                {APP_SHELL_NAV_ITEMS.map((item) => (
                   <SidebarMenuItem key={item.key}>
                     <SidebarMenuButton
                       isActive={item.key === activeNavKey}
                       onClick={() => onNavigate?.(item.key)}
                     >
-                      <item.icon />
-                      <span>{item.label}</span>
+                      <item.navIcon />
+                      <span>{item.navLabel}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -295,7 +269,7 @@ export function AppShell({
           <CommandList>
             <CommandEmpty>該当する画面がありません。</CommandEmpty>
             <CommandGroup heading="画面へ移動">
-              {NAV_ITEMS.map((item) => (
+              {APP_SHELL_NAV_ITEMS.map((item) => (
                 <CommandItem
                   key={item.key}
                   onSelect={() => {
@@ -303,8 +277,8 @@ export function AppShell({
                     setIsCommandOpen(false);
                   }}
                 >
-                  <item.icon />
-                  {item.label}
+                  <item.navIcon />
+                  {item.navLabel}
                 </CommandItem>
               ))}
             </CommandGroup>

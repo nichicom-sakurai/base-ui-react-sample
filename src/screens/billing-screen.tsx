@@ -23,6 +23,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 import { AppShell } from "./app-shell";
+import type { ScreenKey } from "./registry";
 
 interface Plan {
   id: "starter" | "pro" | "enterprise";
@@ -78,7 +79,7 @@ export default function BillingScreen({
   onNavigate,
 }: {
   onBack: () => void;
-  onNavigate: (key: string) => void;
+  onNavigate: (key: ScreenKey) => void;
 }) {
   const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(CURRENT_PLAN_ID);
 
