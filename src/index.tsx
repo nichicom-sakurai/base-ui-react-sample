@@ -71,7 +71,7 @@ function App() {
               </header>
 
               <Tabs defaultValue="actions">
-                <TabsList className="flex h-auto flex-wrap justify-start gap-1">
+                <TabsList className="flex h-auto flex-wrap justify-start gap-1 group-data-horizontal/tabs:h-auto">
                   {CATEGORIES.map((category) => (
                     <TabsTrigger key={category.value} value={category.value}>
                       {category.label}
