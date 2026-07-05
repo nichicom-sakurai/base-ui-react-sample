@@ -223,7 +223,7 @@ export default function ListDetailScreen({
   return (
     <AppShell
       activeNavKey="list"
-      breadcrumbs={["メンバー一覧"]}
+      breadcrumbs={[{ label: "メンバー一覧" }]}
       onBack={onBack}
       onNavigate={onNavigate}
     >

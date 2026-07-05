@@ -77,11 +77,18 @@ const NOTIFICATIONS = [
   },
 ];
 
+export interface AppShellBreadcrumbSegment {
+  label: string;
+  /** 未指定、または末尾セグメントの場合は非活性テキストとして描画される。 */
+  onSelect?: () => void;
+}
+
 interface AppShellProps {
   activeNavKey: ScreenKey;
   /** 「ギャラリー」に続くパンくずの区間。1画面につき1本の Breadcrumb のみ描画するため、
-   *  ページ本文側で別途 Breadcrumb を描画してはならない(例: ["メンバー一覧", "新規作成"])。 */
-  breadcrumbs: string[];
+   *  ページ本文側で別途 Breadcrumb を描画してはならない
+   *  (例: [{ label: "メンバー一覧", onSelect: () => onNavigate("list") }, { label: "新規作成" }])。 */
+  breadcrumbs: AppShellBreadcrumbSegment[];
   onBack: () => void;
   onNavigate?: (key: ScreenKey) => void;
   children: ReactNode;
@@ -201,19 +208,23 @@ export function AppShell({
                 </BreadcrumbItem>
                 {breadcrumbs.map((segment, index) => {
                   const isLast = index === breadcrumbs.length - 1;
+                  const isSelectable = !isLast && segment.onSelect;
                   return (
-                    <Fragment key={segment}>
+                    <Fragment key={segment.label}>
                       <BreadcrumbSeparator />
                       <BreadcrumbItem>
-                        {isLast ? (
-                          <BreadcrumbPage>{segment}</BreadcrumbPage>
-                        ) : (
+                        {isSelectable ? (
                           <BreadcrumbLink
                             href="#"
-                            onClick={(event) => event.preventDefault()}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              segment.onSelect?.();
+                            }}
                           >
-                            {segment}
+                            {segment.label}
                           </BreadcrumbLink>
+                        ) : (
+                          <BreadcrumbPage>{segment.label}</BreadcrumbPage>
                         )}
                       </BreadcrumbItem>
                     </Fragment>

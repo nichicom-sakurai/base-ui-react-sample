@@ -115,7 +115,7 @@ export default function DashboardScreen({
   return (
     <AppShell
       activeNavKey="dashboard"
-      breadcrumbs={["ダッシュボード"]}
+      breadcrumbs={[{ label: "ダッシュボード" }]}
       onBack={onBack}
       onNavigate={onNavigate}
     >

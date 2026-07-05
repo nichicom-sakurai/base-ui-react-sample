@@ -54,7 +54,7 @@ export default function SettingsScreen({
   return (
     <AppShell
       activeNavKey="settings"
-      breadcrumbs={["設定"]}
+      breadcrumbs={[{ label: "設定" }]}
       onBack={onBack}
       onNavigate={onNavigate}
     >

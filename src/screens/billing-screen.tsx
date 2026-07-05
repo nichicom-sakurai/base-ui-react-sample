@@ -96,7 +96,7 @@ export default function BillingScreen({
   return (
     <AppShell
       activeNavKey="billing"
-      breadcrumbs={["プラン/請求"]}
+      breadcrumbs={[{ label: "プラン/請求" }]}
       onBack={onBack}
       onNavigate={onNavigate}
     >

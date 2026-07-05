@@ -66,7 +66,10 @@ export default function ResourceFormScreen({
   return (
     <AppShell
       activeNavKey="form"
-      breadcrumbs={["メンバー一覧", "新規作成"]}
+      breadcrumbs={[
+        { label: "メンバー一覧", onSelect: () => onNavigate("list") },
+        { label: "新規作成" },
+      ]}
       onBack={onBack}
       onNavigate={onNavigate}
     >
