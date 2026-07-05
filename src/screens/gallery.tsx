@@ -15,13 +15,16 @@ import ListDetailScreen from "./list-detail-screen";
 import OnboardingScreen from "./onboarding-screen";
 import ResourceFormScreen from "./resource-form-screen";
 import SettingsScreen from "./settings-screen";
-import StatusScreens from "./status-screens";
+import StatusScreen from "./status-screens";
 
 export interface ScreenDefinition {
   key: string;
   title: string;
   description: string;
-  component: ComponentType<{ onBack: () => void }>;
+  component: ComponentType<{
+    onBack: () => void;
+    onNavigate: (key: string) => void;
+  }>;
 }
 
 // 以降のタスクで `import XxxScreen from "./xxx-screen"` と
@@ -61,7 +64,7 @@ export const SCREENS: ScreenDefinition[] = [
     key: "status",
     title: "状態画面",
     description: "空状態・404・403・エラーの4バリエーション",
-    component: StatusScreens,
+    component: StatusScreen,
   },
   {
     key: "billing",
@@ -83,7 +86,12 @@ export function ScreensGallery() {
   const activeScreen = SCREENS.find((screen) => screen.key === activeKey);
   if (activeScreen) {
     const ActiveComponent = activeScreen.component;
-    return <ActiveComponent onBack={() => setActiveKey(null)} />;
+    return (
+      <ActiveComponent
+        onBack={() => setActiveKey(null)}
+        onNavigate={(key) => setActiveKey(key)}
+      />
+    );
   }
 
   return (

@@ -109,6 +109,7 @@ interface AppShellProps {
    *  ページ本文側で別途 Breadcrumb を描画してはならない(例: ["メンバー一覧", "新規作成"])。 */
   breadcrumbs: string[];
   onBack: () => void;
+  onNavigate?: (key: AppShellNavKey) => void;
   children: ReactNode;
 }
 
@@ -116,6 +117,7 @@ export function AppShell({
   activeNavKey,
   breadcrumbs,
   onBack,
+  onNavigate,
   children,
 }: AppShellProps) {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
@@ -167,7 +169,10 @@ export function AppShell({
               <SidebarMenu>
                 {NAV_ITEMS.map((item) => (
                   <SidebarMenuItem key={item.key}>
-                    <SidebarMenuButton isActive={item.key === activeNavKey}>
+                    <SidebarMenuButton
+                      isActive={item.key === activeNavKey}
+                      onClick={() => onNavigate?.(item.key)}
+                    >
                       <item.icon />
                       <span>{item.label}</span>
                     </SidebarMenuButton>
@@ -293,7 +298,10 @@ export function AppShell({
               {NAV_ITEMS.map((item) => (
                 <CommandItem
                   key={item.key}
-                  onSelect={() => setIsCommandOpen(false)}
+                  onSelect={() => {
+                    onNavigate?.(item.key);
+                    setIsCommandOpen(false);
+                  }}
                 >
                   <item.icon />
                   {item.label}

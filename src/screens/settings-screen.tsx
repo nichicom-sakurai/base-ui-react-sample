@@ -38,14 +38,25 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { AppShell } from "./app-shell";
 
-export default function SettingsScreen({ onBack }: { onBack: () => void }) {
+export default function SettingsScreen({
+  onBack,
+  onNavigate,
+}: {
+  onBack: () => void;
+  onNavigate: (key: string) => void;
+}) {
   const [name, setName] = useState("桜井 悠希");
   const [bio, setBio] = useState("");
   const [isTwoFactorEnabled, setIsTwoFactorEnabled] = useState(false);
   const [isDeleteAccountOpen, setIsDeleteAccountOpen] = useState(false);
 
   return (
-    <AppShell activeNavKey="settings" breadcrumbs={["設定"]} onBack={onBack}>
+    <AppShell
+      activeNavKey="settings"
+      breadcrumbs={["設定"]}
+      onBack={onBack}
+      onNavigate={onNavigate}
+    >
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         <Tabs defaultValue="profile">
           <TabsList className="w-full">

@@ -99,7 +99,13 @@ const RECENT_ACTIVITIES: RecentActivity[] = [
   },
 ];
 
-export default function DashboardScreen({ onBack }: { onBack: () => void }) {
+export default function DashboardScreen({
+  onBack,
+  onNavigate,
+}: {
+  onBack: () => void;
+  onNavigate: (key: string) => void;
+}) {
   const chartContainerRef = useRef<HTMLDivElement>(null);
 
   // Recharts の初回ペイント欠落対策(詳細は useChartRepaint 参照)。
@@ -110,6 +116,7 @@ export default function DashboardScreen({ onBack }: { onBack: () => void }) {
       activeNavKey="dashboard"
       breadcrumbs={["ダッシュボード"]}
       onBack={onBack}
+      onNavigate={onNavigate}
     >
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">

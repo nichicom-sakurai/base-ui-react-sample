@@ -71,9 +71,15 @@ const PLANS: Plan[] = [
 ];
 
 const CURRENT_PLAN_ID: PlanId = "starter";
-const NEXT_BILLING_DATE = "2026年8月5日";
+const NEXT_BILLING_DATE = new Date("2026-08-05");
 
-export default function BillingScreen({ onBack }: { onBack: () => void }) {
+export default function BillingScreen({
+  onBack,
+  onNavigate,
+}: {
+  onBack: () => void;
+  onNavigate: (key: string) => void;
+}) {
   const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(CURRENT_PLAN_ID);
 
   const currentPlan =
@@ -91,6 +97,7 @@ export default function BillingScreen({ onBack }: { onBack: () => void }) {
       activeNavKey="billing"
       breadcrumbs={["プラン/請求"]}
       onBack={onBack}
+      onNavigate={onNavigate}
     >
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
         <Card>
@@ -106,7 +113,9 @@ export default function BillingScreen({ onBack }: { onBack: () => void }) {
           <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <span className="text-sm text-muted-foreground">次回請求日</span>
-              <span className="text-sm font-medium">{NEXT_BILLING_DATE}</span>
+              <span className="text-sm font-medium">
+                {NEXT_BILLING_DATE.toLocaleDateString("ja-JP")}
+              </span>
             </div>
             <div className="flex flex-col gap-1 sm:items-end">
               <span className="text-sm text-muted-foreground">請求金額</span>

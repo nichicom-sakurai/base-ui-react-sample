@@ -27,7 +27,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScreenFrame } from "@/screens/screen-frame";
 
-export default function StatusScreens({ onBack }: { onBack: () => void }) {
+export default function StatusScreen({ onBack }: { onBack: () => void }) {
   return (
     <ScreenFrame onBack={onBack}>
       <div className="flex min-h-screen items-center justify-center p-6 pt-20">
@@ -95,7 +95,7 @@ export default function StatusScreens({ onBack }: { onBack: () => void }) {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => toast("ホームに戻りました(デモ)")}
+                      onClick={() => toast.success("ホームに戻りました(デモ)")}
                     >
                       ホームへ戻る
                     </Button>
@@ -119,7 +119,9 @@ export default function StatusScreens({ onBack }: { onBack: () => void }) {
                       size="sm"
                       variant="outline"
                       onClick={() =>
-                        toast("管理者への問い合わせを送信しました(デモ)")
+                        toast.success(
+                          "管理者への問い合わせを送信しました(デモ)",
+                        )
                       }
                     >
                       <MailIcon data-icon="inline-start" />

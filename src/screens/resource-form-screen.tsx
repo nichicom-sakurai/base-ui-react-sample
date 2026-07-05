@@ -37,7 +37,13 @@ const ROLE_ITEMS: { label: string; value: MemberRole | null }[] = [
   ...MEMBER_ROLES.map((role) => ({ label: role, value: role })),
 ];
 
-export default function ResourceFormScreen({ onBack }: { onBack: () => void }) {
+export default function ResourceFormScreen({
+  onBack,
+  onNavigate,
+}: {
+  onBack: () => void;
+  onNavigate: (key: string) => void;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<MemberRole | null>(null);
@@ -61,6 +67,7 @@ export default function ResourceFormScreen({ onBack }: { onBack: () => void }) {
       activeNavKey="form"
       breadcrumbs={["メンバー一覧", "新規作成"]}
       onBack={onBack}
+      onNavigate={onNavigate}
     >
       <Card className="mx-auto max-w-2xl">
         <CardHeader>

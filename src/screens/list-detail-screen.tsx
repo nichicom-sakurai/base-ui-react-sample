@@ -180,7 +180,13 @@ const STATUS_BADGE_VARIANT: Record<
 
 const PAGE_SIZE = 3;
 
-export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
+export default function ListDetailScreen({
+  onBack,
+  onNavigate,
+}: {
+  onBack: () => void;
+  onNavigate: (key: string) => void;
+}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<MemberRole | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -218,6 +224,7 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
       activeNavKey="list"
       breadcrumbs={["メンバー一覧"]}
       onBack={onBack}
+      onNavigate={onNavigate}
     >
       <Card>
         <CardHeader>
