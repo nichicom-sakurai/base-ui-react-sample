@@ -1,5 +1,5 @@
 import { TrendingDownIcon, TrendingUpIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -27,6 +27,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useChartRepaint } from "@/hooks/use-chart-repaint";
 import { AppShell } from "./app-shell";
 
 interface StatCard {
@@ -101,23 +102,8 @@ const RECENT_ACTIVITIES: RecentActivity[] = [
 export default function DashboardScreen({ onBack }: { onBack: () => void }) {
   const chartContainerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const container = chartContainerRef.current;
-    if (!container) {
-      return;
-    }
-
-    // ScreensGallery はこの画面を選択するたびに DOM ツリーごと再マウントするため、
-    // chart-section.tsx の Tabs と同じ理由で Recharts の SVG が
-    // ResponsiveContainer のリサイズ後も fill="var(--color-x)" のペイントを
-    // 取りこぼしたまま残ることがある。実サイズが確定するたびに強制リフローを
-    // 挟んでスタイル解決を確定させ、確実に塗らせる。
-    const observer = new ResizeObserver(() => {
-      void document.body.offsetHeight;
-    });
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
+  // Recharts の初回ペイント欠落対策(詳細は useChartRepaint 参照)。
+  useChartRepaint(chartContainerRef);
 
   return (
     <AppShell
