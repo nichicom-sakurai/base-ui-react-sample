@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Bun build output (bun run build)
+dist/
+
+# MCP local config may contain tokens or machine-local paths
+.mcp.json
+
+# Third-party MCP checkouts and Adobe generated artifacts
+vendor/
+*.aep
+*.aepx
+*.mov
+*.mp4
+*.webm
+Adobe After Effects Auto-Save/
+
+# mise machine-local overrides
+mise.local.toml
+.mise.local.toml
+
+# Secrets / machine-specific values (keep *.template, commit those)
+*.local
+.env
+.env.*
+!*.template
+
+# Scratch / temporary working files (not for commit)
+tmp/
+
+# Agent worktrees (internal tooling artifacts, not for commit)
+.claude/settings.local.json
+.claude/worktrees/

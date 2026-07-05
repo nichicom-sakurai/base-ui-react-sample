@@ -1,0 +1,145 @@
+:root {
+  color: #161616;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: #f4f4f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.preview-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #d8d8d2;
+  background: #ffffff;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatches legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.swatch {
+  min-width: 64px;
+  border: 1px solid #c7c7bd;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #161616;
+  font: inherit;
+  cursor: pointer;
+}
+
+.swatch-light {
+  background: #ffffff;
+}
+
+.swatch-dark {
+  color: #ffffff;
+  background: #1b2430;
+}
+
+.swatch-grid {
+  background:
+    linear-gradient(45deg, #d7d7d0 25%, transparent 25%),
+    linear-gradient(-45deg, #d7d7d0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d7d7d0 75%),
+    linear-gradient(-45deg, transparent 75%, #d7d7d0 75%);
+  background-color: #ffffff;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+  background-size: 20px 20px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 24px;
+}
+
+.stage[data-bg="light"] {
+  background: #ffffff;
+}
+
+.stage[data-bg="dark"] {
+  background: #1b2430;
+}
+
+.stage[data-bg="grid"] {
+  background:
+    linear-gradient(45deg, #d7d7d0 25%, transparent 25%),
+    linear-gradient(-45deg, #d7d7d0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d7d7d0 75%),
+    linear-gradient(-45deg, transparent 75%, #d7d7d0 75%);
+  background-color: #ffffff;
+  background-position:
+    0 0,
+    0 16px,
+    16px -16px,
+    -16px 0;
+  background-size: 32px 32px;
+}
+
+.hero-video {
+  width: min(100%, 720px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .swatches {
+    width: 100%;
+  }
+
+  .swatch {
+    flex: 1;
+  }
+}
