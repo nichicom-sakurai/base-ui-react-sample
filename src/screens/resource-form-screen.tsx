@@ -29,15 +29,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { MEMBER_ROLES, type MemberRole } from "@/lib/member";
 import { AppShell } from "./app-shell";
-
-type MemberRole = "管理者" | "編集者" | "閲覧者";
 
 const ROLE_ITEMS: { label: string; value: MemberRole | null }[] = [
   { label: "ロールを選択してください", value: null },
-  { label: "管理者", value: "管理者" },
-  { label: "編集者", value: "編集者" },
-  { label: "閲覧者", value: "閲覧者" },
+  ...MEMBER_ROLES.map((role) => ({ label: role, value: role })),
 ];
 
 export default function ResourceFormScreen({ onBack }: { onBack: () => void }) {

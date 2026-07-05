@@ -61,9 +61,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { MEMBER_ROLES, type MemberRole } from "@/lib/member";
 import { AppShell } from "./app-shell";
 
-type MemberRole = "管理者" | "編集者" | "閲覧者";
 type MemberStatus = "有効" | "招待中" | "無効";
 
 interface TeamMember {
@@ -166,9 +166,7 @@ const TEAM_MEMBERS: TeamMember[] = [
 
 const ROLE_FILTER_ITEMS: { label: string; value: MemberRole | null }[] = [
   { label: "すべてのロール", value: null },
-  { label: "管理者", value: "管理者" },
-  { label: "編集者", value: "編集者" },
-  { label: "閲覧者", value: "閲覧者" },
+  ...MEMBER_ROLES.map((role) => ({ label: role, value: role })),
 ];
 
 const STATUS_BADGE_VARIANT: Record<
