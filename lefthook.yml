@@ -18,10 +18,15 @@ pre-commit:
     - name: typecheck
       glob: "*.ts"
       run: bunx tsc --noEmit
-    # 3) スペルチェック (staged の .ts/.md)。
+    # 3) スペルチェック (staged の .ts/.md)。cspell.json の ignorePaths が
+    #    .claude を除外済みのため、staged_files が全件 .claude 配下だと
+    #    cspell に渡すファイルが0件になり非 0 終了する。shell 側で事前に
+    #    .claude 配下を除外し、対象が無ければ cspell 自体を呼ばない。
     - name: cspell
       glob: "*.{ts,md}"
-      run: bunx cspell --no-progress {staged_files}
+      run: |
+        files=$(printf '%s\n' {staged_files} | grep -v '^\.claude/' || true)
+        if [ -n "$files" ]; then bunx cspell --no-progress $files; fi
 
 pre-push:
   jobs:
