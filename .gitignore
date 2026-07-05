@@ -20,6 +20,7 @@ mise.local.toml
 # Scratch / temporary working files (not for commit)
 tmp/
 
-# Agent worktrees (internal tooling artifacts, not for commit)
+# Agent worktrees / memory (internal tooling artifacts, not for commit)
 .claude/settings.local.json
 .claude/worktrees/
+.claude/agent-memory/
