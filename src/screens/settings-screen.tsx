@@ -26,6 +26,7 @@ import {
   Field,
   FieldContent,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -50,6 +51,27 @@ export default function SettingsScreen({
   const [bio, setBio] = useState("");
   const [isTwoFactorEnabled, setIsTwoFactorEnabled] = useState(false);
   const [isDeleteAccountOpen, setIsDeleteAccountOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [newPasswordConfirm, setNewPasswordConfirm] = useState("");
+  const [isPasswordSubmitted, setIsPasswordSubmitted] = useState(false);
+
+  const isPasswordMismatch =
+    isPasswordSubmitted &&
+    newPassword.length > 0 &&
+    newPassword !== newPasswordConfirm;
+
+  const handleSaveSecurity = () => {
+    setIsPasswordSubmitted(true);
+    if (newPassword.length > 0 && newPassword !== newPasswordConfirm) {
+      return;
+    }
+    toast.success("セキュリティ設定を保存しました(デモ)");
+    setCurrentPassword("");
+    setNewPassword("");
+    setNewPasswordConfirm("");
+    setIsPasswordSubmitted(false);
+  };
 
   return (
     <AppShell
@@ -213,19 +235,47 @@ export default function SettingsScreen({
                       <FieldLabel htmlFor="current-password">
                         現在のパスワード
                       </FieldLabel>
-                      <Input id="current-password" type="password" />
+                      <Input
+                        id="current-password"
+                        type="password"
+                        autoComplete="current-password"
+                        value={currentPassword}
+                        onChange={(event) =>
+                          setCurrentPassword(event.target.value)
+                        }
+                      />
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="new-password">
                         新しいパスワード
                       </FieldLabel>
-                      <Input id="new-password" type="password" />
+                      <Input
+                        id="new-password"
+                        type="password"
+                        autoComplete="new-password"
+                        value={newPassword}
+                        onChange={(event) => setNewPassword(event.target.value)}
+                      />
                     </Field>
-                    <Field>
+                    <Field data-invalid={isPasswordMismatch}>
                       <FieldLabel htmlFor="new-password-confirm">
                         新しいパスワード(確認用)
                       </FieldLabel>
-                      <Input id="new-password-confirm" type="password" />
+                      <Input
+                        id="new-password-confirm"
+                        type="password"
+                        autoComplete="new-password"
+                        aria-invalid={isPasswordMismatch}
+                        value={newPasswordConfirm}
+                        onChange={(event) =>
+                          setNewPasswordConfirm(event.target.value)
+                        }
+                      />
+                      {isPasswordMismatch && (
+                        <FieldError>
+                          新しいパスワードと確認用パスワードが一致しません
+                        </FieldError>
+                      )}
                     </Field>
                   </FieldGroup>
 
@@ -249,13 +299,7 @@ export default function SettingsScreen({
                 </FieldSet>
               </CardContent>
               <CardFooter className="justify-end">
-                <Button
-                  onClick={() =>
-                    toast.success("セキュリティ設定を保存しました(デモ)")
-                  }
-                >
-                  保存する
-                </Button>
+                <Button onClick={handleSaveSecurity}>保存する</Button>
               </CardFooter>
             </Card>
           </TabsContent>
