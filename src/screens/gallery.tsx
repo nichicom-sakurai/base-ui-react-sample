@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import AuthScreen from "./auth-screen";
+import DashboardScreen from "./dashboard-screen";
 
 export interface ScreenDefinition {
   key: string;
@@ -25,6 +26,12 @@ export const SCREENS: ScreenDefinition[] = [
     title: "認証",
     description: "ログイン・サインアップ・パスワード再設定",
     component: AuthScreen,
+  },
+  {
+    key: "dashboard",
+    title: "ダッシュボード",
+    description: "統計カード・月次推移チャート・最近のアクティビティ",
+    component: DashboardScreen,
   },
 ];
 
