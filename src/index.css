@@ -5,6 +5,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility bg-alpha-grid {
+  background-color: #ffffff;
+  background-image: conic-gradient(
+    #d4d4d8 90deg,
+    transparent 90deg 180deg,
+    #d4d4d8 180deg 270deg,
+    transparent 270deg
+  );
+  background-size: 16px 16px;
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Geist Variable", sans-serif;

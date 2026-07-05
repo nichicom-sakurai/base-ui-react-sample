@@ -29,8 +29,8 @@ Codex と Claude Code 向けのプロジェクト固有の運用ガイド。
 - このプロジェクトは `bun-ts-template` をベースにしている。プロジェクト固有の必要性が明示されない限り、Bun、TypeScript、Biome、cspell、lefthook、mise の規約をコピー元のテンプレートに揃える。
 - 繰り返し行うチェックは package script または `scripts/` 配下のスクリプトとして追加する。workshop の一部になるものに対して、その場限りの手順を避ける。
 - shell script は `set -euo pipefail` を使用し、変数を quote し、secrets を出力しない。
-- `web-preview/`(動画プレビュー用)のコードは、実質的な必要性が生じない限り、依存関係のない静的なものにする。
 - `src/index.tsx` はブラウザ向けの Base UI サンプル画面のエントリで、Vite(`bun run dev` / `bun run build` / `bun run preview`)がビルドを担当する。UI を構築・拡張する際は、デザインの方向性に `frontend-design` skill を、コンポーネント実装に `shadcn` skill(`.claude/skills/shadcn/`)を使い、プリミティブライブラリは Radix UI ではなく Base UI(`components.json` の `base: "base"`)を対象とする。詳細は `.claude/rules/ui-components.md` を参照。
+- 動画プレビュー(LP hero loop preview)は `src/components/video-preview.tsx` として `src/` 側に統合済み。独立した静的 HTML(旧 `web-preview/`)は廃止した。
 
 ## 検証
 

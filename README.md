@@ -31,7 +31,7 @@ bun run check:env
 2. `docs/setup/` の手順で macOS / Windows と MCP 接続を確認する。
 3. `prompts/illustrator/` のプロンプトで Illustrator 素材を整理・書き出しする。
 4. `prompts/after-effects/` のプロンプトで After Effects の composition と loop motion を作る。
-5. `web-preview/index.html` で動画の表示を確認する。
+5. `bun run dev` で起動した画面(LP hero loop preview)で動画の表示を確認する。
 
 ## 重要なルール
 

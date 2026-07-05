@@ -28,7 +28,7 @@ ffprobe -hide_banner -v error -show_entries format=format_name,duration,size,bit
 
 ## Web preview
 
-`web-preview/index.html` をブラウザで開きます。背景色を切り替え、透明背景の破綻や 1000x1000 の構図崩れを確認します。
+`bun run dev` を実行し、表示された画面の LP hero loop preview セクションで背景色(Light / Dark / Alpha)を切り替え、透明背景の破綻や 1000x1000 の構図崩れを確認します。
 
 ## 成功条件
 
