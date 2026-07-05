@@ -1,20 +1,23 @@
-import { StrictMode, useState } from "react";
+import { lazy, StrictMode, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster } from "@/components/ui/sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ScreensGallery } from "@/screens/gallery";
-import ActionsSection from "@/sections/actions-section";
-import ChartSection from "@/sections/chart-section";
-import ChatSection from "@/sections/chat-section";
-import DataDisplaySection from "@/sections/data-display-section";
-import FeedbackSection from "@/sections/feedback-section";
-import FormsSection from "@/sections/forms-section";
-import LayoutSection from "@/sections/layout-section";
-import NavigationSection from "@/sections/navigation-section";
-import OverlaysSection from "@/sections/overlays-section";
 import "./index.css";
+
+const ActionsSection = lazy(() => import("@/sections/actions-section"));
+const ChartSection = lazy(() => import("@/sections/chart-section"));
+const ChatSection = lazy(() => import("@/sections/chat-section"));
+const DataDisplaySection = lazy(
+  () => import("@/sections/data-display-section"),
+);
+const FeedbackSection = lazy(() => import("@/sections/feedback-section"));
+const FormsSection = lazy(() => import("@/sections/forms-section"));
+const LayoutSection = lazy(() => import("@/sections/layout-section"));
+const NavigationSection = lazy(() => import("@/sections/navigation-section"));
+const OverlaysSection = lazy(() => import("@/sections/overlays-section"));
 
 const CATEGORIES = [
   { value: "actions", label: "アクション", component: ActionsSection },
@@ -78,11 +81,19 @@ function App() {
                     </TabsTrigger>
                   ))}
                 </TabsList>
-                {CATEGORIES.map((category) => (
-                  <TabsContent key={category.value} value={category.value}>
-                    <category.component />
-                  </TabsContent>
-                ))}
+                <Suspense
+                  fallback={
+                    <p className="p-4 text-sm text-muted-foreground">
+                      読み込み中...
+                    </p>
+                  }
+                >
+                  {CATEGORIES.map((category) => (
+                    <TabsContent key={category.value} value={category.value}>
+                      <category.component />
+                    </TabsContent>
+                  ))}
+                </Suspense>
               </Tabs>
             </div>
           </main>
