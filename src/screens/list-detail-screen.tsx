@@ -5,7 +5,7 @@ import {
   SearchIcon,
   Trash2Icon,
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -187,13 +187,12 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
   const [roleFilter, setRoleFilter] = useState<MemberRole | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
-  // Sheet が閉じるアニメーション中も内容を表示し続けるため、
-  // 選択が null に戻った後も直前のメンバーを保持しておく。
-  const lastSelectedMemberRef = useRef<TeamMember | null>(null);
-  if (selectedMember !== null) {
-    lastSelectedMemberRef.current = selectedMember;
-  }
-  const sheetMember = selectedMember ?? lastSelectedMemberRef.current;
+  // Sheet の開閉アニメーション制御用の state。閉じる操作(Escape・外側クリック・
+  // 閉じるボタンなど)はまずこれを false にしてアニメーションを開始させるだけに
+  // とどめ、selectedMember は onOpenChangeComplete でアニメーション完了後にのみ
+  // null へリセットする。こうすることで、閉じるアニメーション中も
+  // SheetContent 内のコンテンツ(氏名・メール等)を表示し続けられる。
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const filteredMembers = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -320,7 +319,10 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
                         <DropdownMenuContent align="end">
                           <DropdownMenuGroup>
                             <DropdownMenuItem
-                              onClick={() => setSelectedMember(member)}
+                              onClick={() => {
+                                setSelectedMember(member);
+                                setIsSheetOpen(true);
+                              }}
                             >
                               <EyeIcon />
                               詳細を表示
@@ -387,8 +389,9 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
       </Card>
 
       <Sheet
-        open={selectedMember !== null}
-        onOpenChange={(open) => {
+        open={isSheetOpen}
+        onOpenChange={(open) => setIsSheetOpen(open)}
+        onOpenChangeComplete={(open) => {
           if (!open) {
             setSelectedMember(null);
           }
@@ -401,18 +404,18 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
               選択したメンバーのプロフィールと担当プロジェクトを確認できます。
             </SheetDescription>
           </SheetHeader>
-          {sheetMember && (
+          {selectedMember && (
             <div className="flex flex-col gap-6 px-4">
               <div className="flex items-center gap-3">
                 <Avatar size="lg">
-                  <AvatarFallback>{sheetMember.initial}</AvatarFallback>
+                  <AvatarFallback>{selectedMember.initial}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col gap-0.5">
                   <span className="font-medium text-foreground">
-                    {sheetMember.name}
+                    {selectedMember.name}
                   </span>
                   <span className="text-sm text-muted-foreground">
-                    {sheetMember.email}
+                    {selectedMember.email}
                   </span>
                 </div>
               </div>
@@ -421,13 +424,15 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">ロール</dt>
                   <dd>
-                    <Badge variant="outline">{sheetMember.role}</Badge>
+                    <Badge variant="outline">{selectedMember.role}</Badge>
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">参加日</dt>
                   <dd className="text-foreground">
-                    {new Date(sheetMember.joinDate).toLocaleDateString("ja-JP")}
+                    {new Date(selectedMember.joinDate).toLocaleDateString(
+                      "ja-JP",
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -436,13 +441,13 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
                 <span className="text-sm font-medium text-foreground">
                   担当プロジェクト
                 </span>
-                {sheetMember.projects.length === 0 ? (
+                {selectedMember.projects.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
                     担当中のプロジェクトはありません
                   </p>
                 ) : (
                   <ul className="flex flex-col gap-2">
-                    {sheetMember.projects.map((project) => (
+                    {selectedMember.projects.map((project) => (
                       <li
                         key={project}
                         className="rounded-lg border px-3 py-2 text-sm text-foreground"
