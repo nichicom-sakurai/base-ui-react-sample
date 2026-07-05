@@ -1,9 +1,10 @@
 import type { ComponentType } from "react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -45,16 +46,14 @@ export function ScreensGallery() {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SCREENS.map((screen) => (
-            <Card
-              key={screen.key}
-              className="cursor-pointer transition-colors hover:border-foreground/30"
-              onClick={() => setActiveKey(screen.key)}
-            >
+            <Card key={screen.key}>
               <CardHeader>
                 <CardTitle>{screen.title}</CardTitle>
                 <CardDescription>{screen.description}</CardDescription>
               </CardHeader>
-              <CardContent />
+              <CardFooter>
+                <Button onClick={() => setActiveKey(screen.key)}>開く</Button>
+              </CardFooter>
             </Card>
           ))}
         </div>
