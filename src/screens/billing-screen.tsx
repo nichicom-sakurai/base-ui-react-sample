@@ -128,65 +128,67 @@ export default function BillingScreen({ onBack }: { onBack: () => void }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <RadioGroup
-              value={selectedPlanId}
-              onValueChange={(value) => setSelectedPlanId(value)}
-              className="grid grid-cols-1 gap-4 md:grid-cols-3"
-            >
-              {PLANS.map((plan) => {
-                const inputId = `plan-${plan.id}`;
-                const isSelected = selectedPlanId === plan.id;
-                return (
-                  <Card
-                    key={plan.id}
-                    onClick={() => setSelectedPlanId(plan.id)}
-                    className={cn(
-                      "cursor-pointer transition-shadow",
-                      isSelected
-                        ? "ring-2 ring-primary"
-                        : "hover:ring-foreground/20",
-                    )}
-                  >
-                    <CardHeader>
-                      <Field orientation="horizontal" className="gap-2">
-                        <RadioGroupItem value={plan.id} id={inputId} />
-                        <FieldLabel
-                          htmlFor={inputId}
-                          className="text-base font-medium"
-                        >
-                          {plan.name}
-                        </FieldLabel>
-                      </Field>
-                      <CardDescription>{plan.description}</CardDescription>
-                      {plan.id === CURRENT_PLAN_ID ? (
-                        <CardAction>
-                          <Badge variant="outline">現在のプラン</Badge>
-                        </CardAction>
-                      ) : plan.badge ? (
-                        <CardAction>
-                          <Badge>{plan.badge}</Badge>
-                        </CardAction>
-                      ) : null}
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-2">
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-semibold">
-                          ¥{plan.price.toLocaleString()}
-                        </span>
-                        <span className="text-sm text-muted-foreground">
-                          / 月
-                        </span>
-                      </div>
-                      <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-                        {plan.features.map((feature) => (
-                          <li key={feature}>{feature}</li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </RadioGroup>
+            <FieldSet>
+              <FieldLegend variant="label">プランを選択</FieldLegend>
+              <RadioGroup
+                value={selectedPlanId}
+                onValueChange={(value) => setSelectedPlanId(value)}
+                className="grid grid-cols-1 gap-4 md:grid-cols-3"
+              >
+                {PLANS.map((plan) => {
+                  const inputId = `plan-${plan.id}`;
+                  const isSelected = selectedPlanId === plan.id;
+                  return (
+                    <Card
+                      key={plan.id}
+                      className={cn(
+                        "transition-shadow",
+                        isSelected
+                          ? "ring-2 ring-primary"
+                          : "hover:ring-foreground/20",
+                      )}
+                    >
+                      <CardHeader>
+                        <Field orientation="horizontal" className="gap-2">
+                          <RadioGroupItem value={plan.id} id={inputId} />
+                          <FieldLabel
+                            htmlFor={inputId}
+                            className="text-base font-medium"
+                          >
+                            {plan.name}
+                          </FieldLabel>
+                        </Field>
+                        <CardDescription>{plan.description}</CardDescription>
+                        {plan.id === CURRENT_PLAN_ID ? (
+                          <CardAction>
+                            <Badge variant="outline">現在のプラン</Badge>
+                          </CardAction>
+                        ) : plan.badge ? (
+                          <CardAction>
+                            <Badge>{plan.badge}</Badge>
+                          </CardAction>
+                        ) : null}
+                      </CardHeader>
+                      <CardContent className="flex flex-col gap-2">
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-3xl font-semibold">
+                            ¥{plan.price.toLocaleString()}
+                          </span>
+                          <span className="text-sm text-muted-foreground">
+                            / 月
+                          </span>
+                        </div>
+                        <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+                          {plan.features.map((feature) => (
+                            <li key={feature}>{feature}</li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </RadioGroup>
+            </FieldSet>
           </CardContent>
           <CardFooter className="justify-end gap-3">
             {isPlanUnchanged ? (
