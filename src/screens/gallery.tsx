@@ -11,6 +11,7 @@ import {
 import AuthScreen from "./auth-screen";
 import DashboardScreen from "./dashboard-screen";
 import ListDetailScreen from "./list-detail-screen";
+import ResourceFormScreen from "./resource-form-screen";
 
 export interface ScreenDefinition {
   key: string;
@@ -39,6 +40,12 @@ export const SCREENS: ScreenDefinition[] = [
     title: "メンバー一覧",
     description: "検索・絞り込み・ページングを備えた一覧画面",
     component: ListDetailScreen,
+  },
+  {
+    key: "form",
+    title: "新規作成フォーム",
+    description: "バリデーション付きのCRUDフォーム画面",
+    component: ResourceFormScreen,
   },
 ];
 
