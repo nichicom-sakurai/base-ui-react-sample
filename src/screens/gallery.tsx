@@ -12,6 +12,7 @@ import AuthScreen from "./auth-screen";
 import BillingScreen from "./billing-screen";
 import DashboardScreen from "./dashboard-screen";
 import ListDetailScreen from "./list-detail-screen";
+import OnboardingScreen from "./onboarding-screen";
 import ResourceFormScreen from "./resource-form-screen";
 import SettingsScreen from "./settings-screen";
 import StatusScreens from "./status-screens";
@@ -67,6 +68,12 @@ export const SCREENS: ScreenDefinition[] = [
     title: "プラン/請求",
     description: "現在のプラン確認とプラン変更のアプリ内画面",
     component: BillingScreen,
+  },
+  {
+    key: "onboarding",
+    title: "オンボーディング",
+    description: "複数ステップのセットアップウィザード",
+    component: OnboardingScreen,
   },
 ];
 
