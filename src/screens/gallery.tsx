@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import AuthScreen from "./auth-screen";
 
 export interface ScreenDefinition {
   key: string;
@@ -17,8 +18,15 @@ export interface ScreenDefinition {
 }
 
 // 以降のタスクで `import XxxScreen from "./xxx-screen"` と
-// 配列要素を追加していく(このタスク時点では空)。
-export const SCREENS: ScreenDefinition[] = [];
+// 配列要素を追加していく。
+export const SCREENS: ScreenDefinition[] = [
+  {
+    key: "auth",
+    title: "認証",
+    description: "ログイン・サインアップ・パスワード再設定",
+    component: AuthScreen,
+  },
+];
 
 export function ScreensGallery() {
   const [activeKey, setActiveKey] = useState<string | null>(null);
