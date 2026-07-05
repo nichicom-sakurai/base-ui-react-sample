@@ -1,0 +1,64 @@
+import type { ComponentType } from "react";
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export interface ScreenDefinition {
+  key: string;
+  title: string;
+  description: string;
+  component: ComponentType<{ onBack: () => void }>;
+}
+
+// 以降のタスクで `import XxxScreen from "./xxx-screen"` と
+// 配列要素を追加していく(このタスク時点では空)。
+export const SCREENS: ScreenDefinition[] = [];
+
+export function ScreensGallery() {
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+
+  const activeScreen = SCREENS.find((screen) => screen.key === activeKey);
+  if (activeScreen) {
+    const ActiveComponent = activeScreen.component;
+    return <ActiveComponent onBack={() => setActiveKey(null)} />;
+  }
+
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-8">
+      <header className="flex flex-col gap-1">
+        <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          Screen Patterns
+        </span>
+        <h2 className="text-2xl font-semibold text-foreground">画面パターン</h2>
+        <p className="text-sm text-muted-foreground">
+          コンポーネントを組み合わせた、実際のシステムで使われる画面の実例です。
+        </p>
+      </header>
+
+      {SCREENS.length === 0 ? (
+        <p className="text-sm text-muted-foreground">準備中です。</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {SCREENS.map((screen) => (
+            <Card
+              key={screen.key}
+              className="cursor-pointer transition-colors hover:border-foreground/30"
+              onClick={() => setActiveKey(screen.key)}
+            >
+              <CardHeader>
+                <CardTitle>{screen.title}</CardTitle>
+                <CardDescription>{screen.description}</CardDescription>
+              </CardHeader>
+              <CardContent />
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
