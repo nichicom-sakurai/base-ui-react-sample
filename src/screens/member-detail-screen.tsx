@@ -41,6 +41,12 @@ import type { MemberRole } from "@/lib/member";
 import { AppShell } from "./app-shell";
 import type { ScreenKey } from "./registry";
 
+// "YYYY-MM-DD" のみを new Date() に渡すと UTC 深夜として解釈され、
+// UTCより遅れたタイムゾーンでは表示日が1日ずれるため、時刻を明示してローカル時刻として解釈させる。
+function formatJapaneseDate(dateOnly: string): string {
+  return new Date(`${dateOnly}T00:00:00`).toLocaleDateString("ja-JP");
+}
+
 type ProfileStatus = "在籍中" | "休職中";
 
 interface MemberProfile {
@@ -67,7 +73,10 @@ const PROFILE: MemberProfile = {
   joinDate: "2019-04-01",
 };
 
-const STATUS_BADGE_VARIANT: Record<ProfileStatus, "secondary" | "outline"> = {
+const PROFILE_STATUS_BADGE_VARIANT: Record<
+  ProfileStatus,
+  "secondary" | "outline"
+> = {
   在籍中: "secondary",
   休職中: "outline",
 };
@@ -249,7 +258,7 @@ export default function MemberDetailScreen({
                 </div>
                 <CardAction className="flex flex-col items-end gap-1.5">
                   <Badge variant="outline">{PROFILE.role}</Badge>
-                  <Badge variant={STATUS_BADGE_VARIANT[PROFILE.status]}>
+                  <Badge variant={PROFILE_STATUS_BADGE_VARIANT[PROFILE.status]}>
                     {PROFILE.status}
                   </Badge>
                 </CardAction>
@@ -272,7 +281,7 @@ export default function MemberDetailScreen({
                     <dt className="sr-only">所属・入社日</dt>
                     <dd className="text-foreground">
                       {PROFILE.location} ・ 入社日{" "}
-                      {new Date(PROFILE.joinDate).toLocaleDateString("ja-JP")}
+                      {formatJapaneseDate(PROFILE.joinDate)}
                     </dd>
                   </div>
                 </dl>
@@ -434,9 +443,7 @@ export default function MemberDetailScreen({
                         >
                           <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
                             <span>{note.author}</span>
-                            <span>
-                              {new Date(note.date).toLocaleDateString("ja-JP")}
-                            </span>
+                            <span>{formatJapaneseDate(note.date)}</span>
                           </div>
                           <p className="text-foreground">{note.text}</p>
                         </div>
@@ -464,7 +471,7 @@ export default function MemberDetailScreen({
                   <ItemContent>
                     <ItemTitle>{entry.description}</ItemTitle>
                     <ItemDescription>
-                      {new Date(entry.date).toLocaleDateString("ja-JP")}
+                      {formatJapaneseDate(entry.date)}
                     </ItemDescription>
                   </ItemContent>
                 </Item>
