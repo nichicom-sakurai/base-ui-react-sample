@@ -10,8 +10,10 @@ dist
 DOM
 Embla
 frontmost
+HITL
 lefthook
 mise
 sakurai
 TypeScript
+ultrathink
 yuki
