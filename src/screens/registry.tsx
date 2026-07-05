@@ -17,6 +17,7 @@ export const SCREEN_KEYS = [
   "status",
   "billing",
   "onboarding",
+  "member-detail",
 ] as const;
 
 export type ScreenKey = (typeof SCREEN_KEYS)[number];
@@ -39,6 +40,7 @@ const AuthScreen = lazy(() => import("./auth-screen"));
 const BillingScreen = lazy(() => import("./billing-screen"));
 const DashboardScreen = lazy(() => import("./dashboard-screen"));
 const ListDetailScreen = lazy(() => import("./list-detail-screen"));
+const MemberDetailScreen = lazy(() => import("./member-detail-screen"));
 const OnboardingScreen = lazy(() => import("./onboarding-screen"));
 const ResourceFormScreen = lazy(() => import("./resource-form-screen"));
 const SettingsScreen = lazy(() => import("./settings-screen"));
@@ -104,6 +106,13 @@ export const SCREEN_REGISTRY: ScreenEntry[] = [
     title: "オンボーディング",
     description: "複数ステップのセットアップウィザード",
     component: OnboardingScreen,
+  },
+  {
+    key: "member-detail",
+    title: "メンバー詳細(拡張)",
+    description:
+      "プロフィール・KPI・タブ・関連情報・活動履歴を1画面にまとめた高密度レイアウト",
+    component: MemberDetailScreen,
   },
 ];
 
