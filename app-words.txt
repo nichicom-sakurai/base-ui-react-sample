@@ -1,11 +1,15 @@
 AGENTS
+autoscrolling
 Biome
 bunx
 Claude
+cmdk
 Codex
 cspell
 dist
 DOM
+Embla
+frontmost
 lefthook
 mise
 TypeScript
