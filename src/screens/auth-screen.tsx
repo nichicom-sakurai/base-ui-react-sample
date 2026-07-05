@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -66,7 +67,12 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                       ログイン状態を保持する
                     </FieldLabel>
                   </Field>
-                  <Button className="w-full">ログイン</Button>
+                  <Button
+                    className="w-full"
+                    onClick={() => toast.success("ログインしました(デモ)")}
+                  >
+                    ログイン
+                  </Button>
                 </FieldGroup>
               </TabsContent>
 
@@ -98,7 +104,14 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                     </FieldLabel>
                     <Input id="signup-password-confirm" type="password" />
                   </Field>
-                  <Button className="w-full">アカウントを作成</Button>
+                  <Button
+                    className="w-full"
+                    onClick={() =>
+                      toast.success("アカウントを作成しました(デモ)")
+                    }
+                  >
+                    アカウントを作成
+                  </Button>
                 </FieldGroup>
               </TabsContent>
 
