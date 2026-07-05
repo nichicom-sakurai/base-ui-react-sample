@@ -109,7 +109,7 @@ export function ScreensGallery() {
       {SCREENS.length === 0 ? (
         <p className="text-sm text-muted-foreground">準備中です。</p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {SCREENS.map((screen) => (
             <Card key={screen.key}>
               <CardHeader>

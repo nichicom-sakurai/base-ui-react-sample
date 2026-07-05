@@ -142,7 +142,7 @@ export default function BillingScreen({
               <RadioGroup
                 value={selectedPlanId}
                 onValueChange={(value) => setSelectedPlanId(value)}
-                className="grid grid-cols-1 gap-4 md:grid-cols-3"
+                className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8"
               >
                 {PLANS.map((plan) => {
                   const inputId = `plan-${plan.id}`;

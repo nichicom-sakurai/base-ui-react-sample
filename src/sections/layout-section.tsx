@@ -86,7 +86,7 @@ export default function LayoutSection() {
   const [direction, setDirection] = React.useState<"ltr" | "rtl">("ltr");
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
       <Card>
         <CardHeader>
           <CardTitle>Accordion</CardTitle>

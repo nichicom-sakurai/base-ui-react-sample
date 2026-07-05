@@ -80,7 +80,7 @@ export default function FormsSection() {
   const isUsernameInvalid = username.length > 0 && username.length < 3;
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
       <Card>
         <CardHeader>
           <CardTitle>Input</CardTitle>
