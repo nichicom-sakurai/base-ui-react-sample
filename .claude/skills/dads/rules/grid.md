@@ -48,7 +48,7 @@ Tailwind CSS v4 の既定ブレークポイントは `sm:640px` / `md:768px` / `
 呼び出し側で `md:` プレフィックスの標準クラスを重ねてデスクトップ用の値を上書きする:
 
 ```tsx
-<div className="dads-container md:max-w-320 md:px-6">
+<div className="dads-container md:max-w-7xl md:px-6">
   <div className="dads-grid md:grid-cols-12 md:gap-8">
     {/* md:gap-8 = 2rem = 本文文字サイズ(1rem)の2倍 */}
   </div>
@@ -60,7 +60,7 @@ Tailwind CSS v4 の既定ブレークポイントは `sm:640px` / `md:768px` / `
 カスタムユーティリティを増やしたくない場合は、既存クラスの組み合わせだけでも原則を再現できる。
 
 ```tsx
-<div className="mx-auto max-w-320 px-4 md:px-6">
+<div className="mx-auto max-w-7xl px-4 md:px-6">
   <div className="grid grid-cols-4 gap-4 md:grid-cols-12 md:gap-8">
     <div className="col-span-4 md:col-span-8">{/* メインカラム */}</div>
     <div className="col-span-4 md:col-span-4">{/* サイドカラム */}</div>
