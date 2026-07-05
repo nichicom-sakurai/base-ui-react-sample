@@ -1,10 +1,11 @@
 import {
+  EyeIcon,
   MoreHorizontalIcon,
   PencilIcon,
   SearchIcon,
   Trash2Icon,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
   Table,
   TableBody,
   TableCell,
@@ -63,6 +73,8 @@ interface TeamMember {
   email: string;
   role: MemberRole;
   status: MemberStatus;
+  joinDate: string;
+  projects: string[];
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -73,6 +85,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "tanaka.taro@example.com",
     role: "管理者",
     status: "有効",
+    joinDate: "2021-04-01",
+    projects: ["社内ポータルリニューアル", "採用サイト刷新"],
   },
   {
     id: "2",
@@ -81,6 +95,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "sato.hanako@example.com",
     role: "編集者",
     status: "有効",
+    joinDate: "2022-07-19",
+    projects: ["顧客管理システム", "請求書自動発行"],
   },
   {
     id: "3",
@@ -89,6 +105,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "suzuki.ichiro@example.com",
     role: "閲覧者",
     status: "招待中",
+    joinDate: "2024-01-10",
+    projects: [],
   },
   {
     id: "4",
@@ -97,6 +115,12 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "takahashi.misaki@example.com",
     role: "編集者",
     status: "有効",
+    joinDate: "2020-10-05",
+    projects: [
+      "社内ポータルリニューアル",
+      "モバイルアプリ開発",
+      "ヘルプセンター多言語化",
+    ],
   },
   {
     id: "5",
@@ -105,6 +129,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "ito.kenji@example.com",
     role: "閲覧者",
     status: "無効",
+    joinDate: "2019-06-01",
+    projects: [],
   },
   {
     id: "6",
@@ -113,6 +139,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "watanabe.naoko@example.com",
     role: "管理者",
     status: "有効",
+    joinDate: "2018-09-15",
+    projects: ["顧客管理システム", "採用サイト刷新"],
   },
   {
     id: "7",
@@ -121,6 +149,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "yamamoto.daisuke@example.com",
     role: "編集者",
     status: "招待中",
+    joinDate: "2023-11-20",
+    projects: ["モバイルアプリ開発"],
   },
   {
     id: "8",
@@ -129,6 +159,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     email: "nakamura.yumi@example.com",
     role: "閲覧者",
     status: "有効",
+    joinDate: "2022-02-14",
+    projects: ["請求書自動発行", "ヘルプセンター多言語化"],
   },
 ];
 
@@ -154,6 +186,14 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<MemberRole | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+  // Sheet が閉じるアニメーション中も内容を表示し続けるため、
+  // 選択が null に戻った後も直前のメンバーを保持しておく。
+  const lastSelectedMemberRef = useRef<TeamMember | null>(null);
+  if (selectedMember !== null) {
+    lastSelectedMemberRef.current = selectedMember;
+  }
+  const sheetMember = selectedMember ?? lastSelectedMemberRef.current;
 
   const filteredMembers = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -279,6 +319,12 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuGroup>
+                            <DropdownMenuItem
+                              onClick={() => setSelectedMember(member)}
+                            >
+                              <EyeIcon />
+                              詳細を表示
+                            </DropdownMenuItem>
                             <DropdownMenuItem>
                               <PencilIcon />
                               編集
@@ -339,6 +385,83 @@ export default function ListDetailScreen({ onBack }: { onBack: () => void }) {
           </Pagination>
         </CardContent>
       </Card>
+
+      <Sheet
+        open={selectedMember !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedMember(null);
+          }
+        }}
+      >
+        <SheetContent side="right">
+          <SheetHeader>
+            <SheetTitle>メンバー詳細</SheetTitle>
+            <SheetDescription>
+              選択したメンバーのプロフィールと担当プロジェクトを確認できます。
+            </SheetDescription>
+          </SheetHeader>
+          {sheetMember && (
+            <div className="flex flex-col gap-6 px-4">
+              <div className="flex items-center gap-3">
+                <Avatar size="lg">
+                  <AvatarFallback>{sheetMember.initial}</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-medium text-foreground">
+                    {sheetMember.name}
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {sheetMember.email}
+                  </span>
+                </div>
+              </div>
+
+              <dl className="flex flex-col gap-3 text-sm">
+                <div className="flex items-center justify-between">
+                  <dt className="text-muted-foreground">ロール</dt>
+                  <dd>
+                    <Badge variant="outline">{sheetMember.role}</Badge>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between">
+                  <dt className="text-muted-foreground">参加日</dt>
+                  <dd className="text-foreground">
+                    {new Date(sheetMember.joinDate).toLocaleDateString("ja-JP")}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-col gap-2">
+                <span className="text-sm font-medium text-foreground">
+                  担当プロジェクト
+                </span>
+                {sheetMember.projects.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">
+                    担当中のプロジェクトはありません
+                  </p>
+                ) : (
+                  <ul className="flex flex-col gap-2">
+                    {sheetMember.projects.map((project) => (
+                      <li
+                        key={project}
+                        className="rounded-lg border px-3 py-2 text-sm text-foreground"
+                      >
+                        {project}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          )}
+          <SheetFooter>
+            <SheetClose render={<Button variant="outline" />}>
+              閉じる
+            </SheetClose>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </AppShell>
   );
 }
