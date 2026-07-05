@@ -52,11 +52,16 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                       id="login-email"
                       type="email"
                       placeholder="you@example.com"
+                      autoComplete="email"
                     />
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="login-password">パスワード</FieldLabel>
-                    <Input id="login-password" type="password" />
+                    <Input
+                      id="login-password"
+                      type="password"
+                      autoComplete="current-password"
+                    />
                   </Field>
                   <Field orientation="horizontal">
                     <Checkbox id="login-remember" />
@@ -90,19 +95,28 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                       id="signup-email"
                       type="email"
                       placeholder="you@example.com"
+                      autoComplete="email"
                     />
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="signup-password">
                       パスワード
                     </FieldLabel>
-                    <Input id="signup-password" type="password" />
+                    <Input
+                      id="signup-password"
+                      type="password"
+                      autoComplete="new-password"
+                    />
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="signup-password-confirm">
                       パスワード(確認用)
                     </FieldLabel>
-                    <Input id="signup-password-confirm" type="password" />
+                    <Input
+                      id="signup-password-confirm"
+                      type="password"
+                      autoComplete="new-password"
+                    />
                   </Field>
                   <Button
                     className="w-full"
@@ -133,6 +147,7 @@ export default function AuthScreen({ onBack }: { onBack: () => void }) {
                         id="reset-email"
                         type="email"
                         placeholder="you@example.com"
+                        autoComplete="email"
                       />
                     </Field>
                     <Button
