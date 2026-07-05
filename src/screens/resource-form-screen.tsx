@@ -38,6 +38,8 @@ const ROLE_ITEMS: { label: string; value: MemberRole | null }[] = [
   ...MEMBER_ROLES.map((role) => ({ label: role, value: role })),
 ];
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ResourceFormScreen({
   onBack,
   onNavigate,
@@ -53,11 +55,14 @@ export default function ResourceFormScreen({
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const isNameInvalid = isSubmitted && name.trim().length === 0;
-  const isEmailInvalid = isSubmitted && email.trim().length === 0;
+  const isEmailEmpty = email.trim().length === 0;
+  const isEmailFormatInvalid =
+    !isEmailEmpty && !EMAIL_PATTERN.test(email.trim());
+  const isEmailInvalid = isSubmitted && (isEmailEmpty || isEmailFormatInvalid);
 
   const handleSave = () => {
     setIsSubmitted(true);
-    if (name.trim().length === 0 || email.trim().length === 0) {
+    if (name.trim().length === 0 || isEmailEmpty || isEmailFormatInvalid) {
       return;
     }
     toast.success("メンバーを追加しました(デモ)");
@@ -109,7 +114,11 @@ export default function ResourceFormScreen({
                   onChange={(event) => setEmail(event.target.value)}
                 />
                 {isEmailInvalid && (
-                  <FieldError>メールアドレスを入力してください</FieldError>
+                  <FieldError>
+                    {isEmailEmpty
+                      ? "メールアドレスを入力してください"
+                      : "メールアドレスの形式が正しくありません"}
+                  </FieldError>
                 )}
               </Field>
 
