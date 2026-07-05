@@ -33,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import type { ScreenKey } from "@/screens/registry";
 import { ScreenFrame } from "@/screens/screen-frame";
 
 type Industry = "it" | "manufacturing" | "retail" | "finance" | "other";
@@ -48,7 +49,13 @@ const INDUSTRY_ITEMS: { label: string; value: Industry | null }[] = [
 
 const TOTAL_STEPS = 3;
 
-export default function OnboardingScreen({ onBack }: { onBack: () => void }) {
+export default function OnboardingScreen({
+  onBack,
+  onNavigate,
+}: {
+  onBack: () => void;
+  onNavigate: (key: ScreenKey) => void;
+}) {
   const [step, setStep] = useState(0);
   const [companyName, setCompanyName] = useState("");
   const [industry, setIndustry] = useState<Industry | null>(null);
@@ -68,7 +75,7 @@ export default function OnboardingScreen({ onBack }: { onBack: () => void }) {
 
   const handleFinish = () => {
     toast.success("セットアップが完了しました(デモ)");
-    onBack();
+    onNavigate("dashboard");
   };
 
   return (
