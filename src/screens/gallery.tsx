@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import AuthScreen from "./auth-screen";
 import DashboardScreen from "./dashboard-screen";
+import ListDetailScreen from "./list-detail-screen";
 
 export interface ScreenDefinition {
   key: string;
@@ -32,6 +33,12 @@ export const SCREENS: ScreenDefinition[] = [
     title: "ダッシュボード",
     description: "統計カード・月次推移チャート・最近のアクティビティ",
     component: DashboardScreen,
+  },
+  {
+    key: "list",
+    title: "メンバー一覧",
+    description: "検索・絞り込み・ページングを備えた一覧画面",
+    component: ListDetailScreen,
   },
 ];
 
