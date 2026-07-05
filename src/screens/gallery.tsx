@@ -12,6 +12,7 @@ import AuthScreen from "./auth-screen";
 import DashboardScreen from "./dashboard-screen";
 import ListDetailScreen from "./list-detail-screen";
 import ResourceFormScreen from "./resource-form-screen";
+import SettingsScreen from "./settings-screen";
 
 export interface ScreenDefinition {
   key: string;
@@ -46,6 +47,12 @@ export const SCREENS: ScreenDefinition[] = [
     title: "新規作成フォーム",
     description: "バリデーション付きのCRUDフォーム画面",
     component: ResourceFormScreen,
+  },
+  {
+    key: "settings",
+    title: "設定",
+    description: "タブ切り替え式のアカウント設定画面",
+    component: SettingsScreen,
   },
 ];
 
