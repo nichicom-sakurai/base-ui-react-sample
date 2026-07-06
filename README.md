@@ -19,14 +19,15 @@ bun run dev
 ```
 
 `bun run dev` で dev サーバーが起動し、ブラウザでコンポーネントのサンプル画面を確認できます。
+起動ポートは `http://localhost:5177/` に固定しています。ポートが使用中の場合は別ポートへ切り替えず、起動に失敗します。
 
 ## スクリプト
 
 | コマンド | 内容 |
 | --- | --- |
-| `bun run dev` | Vite dev サーバーを起動 |
+| `bun run dev` | Vite dev サーバーを `http://localhost:5177/` で起動 |
 | `bun run build` | `dist/web/` に本番バンドルを生成 |
-| `bun run preview` | ビルド済みバンドルをローカルで確認 |
+| `bun run preview` | ビルド済みバンドルを `http://localhost:4177/` で確認 |
 | `bun run check` / `check:fix` | Biome によるフォーマット・lint |
 | `bun run clean` | `node_modules` / `dist` を削除 |
 
