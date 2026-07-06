@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ScreensGallery } from "@/screens/gallery";
+import { SCREEN_KEYS, type ScreenKey } from "@/screens/registry";
 import "./index.css";
 
 const ActionsSection = lazy(() => import("@/sections/actions-section"));
@@ -38,11 +39,70 @@ const CATEGORIES = [
 type Category = (typeof CATEGORIES)[number];
 type CategoryValue = Category["value"];
 type ViewMode = "components" | "screens";
+type AppRoute =
+  | { mode: "components"; category: CategoryValue }
+  | { mode: "screens"; screenKey: ScreenKey | null };
+
+const DEFAULT_CATEGORY: CategoryValue = "actions";
 
 function isCategoryValue(value: unknown): value is CategoryValue {
   return (
     typeof value === "string" &&
     CATEGORIES.some((category) => category.value === value)
+  );
+}
+
+function isScreenKey(value: unknown): value is ScreenKey {
+  return (
+    typeof value === "string" &&
+    (SCREEN_KEYS as readonly string[]).includes(value)
+  );
+}
+
+function parseAppRoute(pathname: string): AppRoute | null {
+  const segments = pathname.split("/").filter(Boolean);
+
+  if (segments.length === 0) {
+    return { mode: "components", category: DEFAULT_CATEGORY };
+  }
+
+  if (segments[0] === "components") {
+    if (segments.length === 1) {
+      return { mode: "components", category: DEFAULT_CATEGORY };
+    }
+
+    if (segments.length === 2 && isCategoryValue(segments[1])) {
+      return { mode: "components", category: segments[1] };
+    }
+  }
+
+  if (segments[0] === "screens") {
+    if (segments.length === 1) {
+      return { mode: "screens", screenKey: null };
+    }
+
+    if (segments.length === 2 && isScreenKey(segments[1])) {
+      return { mode: "screens", screenKey: segments[1] };
+    }
+  }
+
+  return null;
+}
+
+function routeToPath(route: AppRoute) {
+  if (route.mode === "components") {
+    return `/components/${route.category}`;
+  }
+
+  return route.screenKey === null ? "/screens" : `/screens/${route.screenKey}`;
+}
+
+function getRouteFromLocation() {
+  return (
+    parseAppRoute(window.location.pathname) ?? {
+      mode: "components",
+      category: DEFAULT_CATEGORY,
+    }
   );
 }
 
@@ -76,36 +136,89 @@ function CategoryContent({
 }
 
 function App() {
-  const [mode, setMode] = useState<ViewMode>("components");
-  const [activeCategory, setActiveCategory] =
-    useState<CategoryValue>("actions");
+  const [route, setRoute] = useState<AppRoute>(() => getRouteFromLocation());
+  const [lastCategory, setLastCategory] = useState<CategoryValue>(() =>
+    route.mode === "components" ? route.category : DEFAULT_CATEGORY,
+  );
+  const activeCategory =
+    route.mode === "components" ? route.category : lastCategory;
 
-  function handleCategoryChange(value: unknown) {
-    if (!isCategoryValue(value) || value === activeCategory) {
+  useEffect(() => {
+    const normalizedPath = routeToPath(getRouteFromLocation());
+    if (window.location.pathname !== normalizedPath) {
+      window.history.replaceState(null, "", normalizedPath);
+    }
+
+    const handlePopState = () => {
+      setRoute(getRouteFromLocation());
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (route.mode === "components") {
+      setLastCategory(route.category);
+    }
+  }, [route]);
+
+  function navigateToRoute(nextRoute: AppRoute) {
+    const nextPath = routeToPath(nextRoute);
+
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, "", nextPath);
+    }
+
+    setRoute(nextRoute);
+  }
+
+  function handleModeChange(value: unknown) {
+    if (
+      !Array.isArray(value) ||
+      (value[0] !== "components" && value[0] !== "screens")
+    ) {
       return;
     }
 
-    setActiveCategory(value);
+    const nextMode = value[0] as ViewMode;
+    if (nextMode === route.mode) {
+      return;
+    }
+
+    navigateToRoute(
+      nextMode === "components"
+        ? { mode: "components", category: lastCategory }
+        : { mode: "screens", screenKey: null },
+    );
+  }
+
+  function handleCategoryChange(value: unknown) {
+    if (
+      !isCategoryValue(value) ||
+      (route.mode === "components" && value === route.category)
+    ) {
+      return;
+    }
+
+    navigateToRoute({ mode: "components", category: value });
+  }
+
+  function handleScreenChange(screenKey: ScreenKey | null) {
+    navigateToRoute({ mode: "screens", screenKey });
   }
 
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-background">
         <div className="flex justify-center border-b p-4">
-          <ToggleGroup
-            value={[mode]}
-            onValueChange={(next) => {
-              if (next.length > 0) {
-                setMode(next[0] as ViewMode);
-              }
-            }}
-          >
+          <ToggleGroup value={[route.mode]} onValueChange={handleModeChange}>
             <ToggleGroupItem value="components">コンポーネント</ToggleGroupItem>
             <ToggleGroupItem value="screens">画面パターン</ToggleGroupItem>
           </ToggleGroup>
         </div>
 
-        {mode === "components" ? (
+        {route.mode === "components" ? (
           <main className="p-8">
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
               <header className="flex flex-col gap-1">
@@ -149,7 +262,10 @@ function App() {
             </div>
           </main>
         ) : (
-          <ScreensGallery />
+          <ScreensGallery
+            activeKey={route.screenKey}
+            onScreenChange={handleScreenChange}
+          />
         )}
       </div>
       <Toaster />

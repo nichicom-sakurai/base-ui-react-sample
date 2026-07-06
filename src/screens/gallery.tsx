@@ -1,4 +1,4 @@
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,9 +17,15 @@ function ScreenLoadingFallback() {
   );
 }
 
-export function ScreensGallery() {
-  const [activeKey, setActiveKey] = useState<ScreenKey | null>(null);
+interface ScreensGalleryProps {
+  activeKey: ScreenKey | null;
+  onScreenChange: (key: ScreenKey | null) => void;
+}
 
+export function ScreensGallery({
+  activeKey,
+  onScreenChange,
+}: ScreensGalleryProps) {
   const activeScreen = SCREEN_REGISTRY.find(
     (screen) => screen.key === activeKey,
   );
@@ -28,8 +34,8 @@ export function ScreensGallery() {
     return (
       <Suspense fallback={<ScreenLoadingFallback />}>
         <ActiveComponent
-          onBack={() => setActiveKey(null)}
-          onNavigate={(key) => setActiveKey(key)}
+          onBack={() => onScreenChange(null)}
+          onNavigate={(key) => onScreenChange(key)}
         />
       </Suspense>
     );
@@ -58,7 +64,7 @@ export function ScreensGallery() {
                 <CardDescription>{screen.description}</CardDescription>
               </CardHeader>
               <CardFooter>
-                <Button onClick={() => setActiveKey(screen.key)}>開く</Button>
+                <Button onClick={() => onScreenChange(screen.key)}>開く</Button>
               </CardFooter>
             </Card>
           ))}
