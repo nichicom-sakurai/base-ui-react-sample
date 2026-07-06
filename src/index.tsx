@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense, useState } from "react";
+import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster } from "@/components/ui/sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -35,10 +35,58 @@ const CATEGORIES = [
   { value: "chart", label: "チャート", component: ChartSection },
 ] as const;
 
+type Category = (typeof CATEGORIES)[number];
+type CategoryValue = Category["value"];
 type ViewMode = "components" | "screens";
+
+function isCategoryValue(value: unknown): value is CategoryValue {
+  return (
+    typeof value === "string" &&
+    CATEGORIES.some((category) => category.value === value)
+  );
+}
+
+function CategoryContent({
+  activeCategory,
+  category,
+}: {
+  activeCategory: CategoryValue;
+  category: Category;
+}) {
+  const Component = category.component;
+
+  useEffect(() => {
+    if (category.value !== activeCategory) {
+      return;
+    }
+
+    const resetScroll = () => window.scrollTo(0, 0);
+    resetScroll();
+
+    const frameId = window.requestAnimationFrame(resetScroll);
+    const timeoutId = window.setTimeout(resetScroll, 0);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(timeoutId);
+    };
+  }, [activeCategory, category.value]);
+
+  return <Component />;
+}
 
 function App() {
   const [mode, setMode] = useState<ViewMode>("components");
+  const [activeCategory, setActiveCategory] =
+    useState<CategoryValue>("actions");
+
+  function handleCategoryChange(value: unknown) {
+    if (!isCategoryValue(value) || value === activeCategory) {
+      return;
+    }
+
+    setActiveCategory(value);
+  }
 
   return (
     <TooltipProvider>
@@ -73,7 +121,7 @@ function App() {
                 </p>
               </header>
 
-              <Tabs defaultValue="actions">
+              <Tabs value={activeCategory} onValueChange={handleCategoryChange}>
                 <TabsList className="flex h-auto flex-wrap justify-start gap-1 group-data-horizontal/tabs:h-auto">
                   {CATEGORIES.map((category) => (
                     <TabsTrigger key={category.value} value={category.value}>
@@ -90,7 +138,10 @@ function App() {
                 >
                   {CATEGORIES.map((category) => (
                     <TabsContent key={category.value} value={category.value}>
-                      <category.component />
+                      <CategoryContent
+                        activeCategory={activeCategory}
+                        category={category}
+                      />
                     </TabsContent>
                   ))}
                 </Suspense>
