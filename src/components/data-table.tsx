@@ -167,6 +167,7 @@ export interface DataTableProps<T> {
     placeholder: string;
   };
   selectedRowIds?: ReadonlySet<string>;
+  showSelectionCount?: boolean;
   state?: DataTableState;
 }
 
@@ -185,6 +186,7 @@ export function DataTable<T>({
   rows,
   search,
   selectedRowIds: selectedRowIdsProp,
+  showSelectionCount = true,
   state = { status: "ready" },
 }: DataTableProps<T>) {
   const [detailRow, setDetailRow] = useState<T | null>(null);
@@ -277,11 +279,13 @@ export function DataTable<T>({
         />
       )}
 
-      {selectedRowCount > 0 && state.status === "ready" && (
-        <p className="text-sm text-muted-foreground">
-          {selectedRowCount}件を選択中
-        </p>
-      )}
+      {showSelectionCount &&
+        selectedRowCount > 0 &&
+        state.status === "ready" && (
+          <p className="text-sm text-muted-foreground">
+            {selectedRowCount}件を選択中
+          </p>
+        )}
 
       {state.status === "loading" ? (
         <DataTableLoadingState
