@@ -3,7 +3,6 @@ import {
   ArrowUpDownIcon,
   ArrowUpIcon,
   InboxIcon,
-  SearchIcon,
   TriangleAlertIcon,
 } from "lucide-react";
 import {
@@ -25,6 +24,7 @@ import {
   toggleDataTableRowSelection,
 } from "@/lib/data-table";
 import { cn } from "@/lib/utils";
+import { FilterToolbar } from "./filter-toolbar";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { Button } from "./ui/button";
 import {
@@ -42,8 +42,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "./ui/empty";
-import { Field, FieldGroup } from "./ui/field";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "./ui/input-group";
 import {
   Pagination,
   PaginationContent,
@@ -266,16 +264,27 @@ export function DataTable<T>({
   return (
     <div className="flex flex-col gap-4">
       {(search || filters.length > 0) && (
-        <DataTableToolbar
-          filters={filters}
-          filterValues={filterValues}
-          onFilterChange={handleFilterChange}
-          onQueryChange={(value) => {
-            setQuery(value);
-            setPage(1);
-          }}
-          query={query}
-          search={search}
+        <FilterToolbar
+          filters={filters.map((filter) => ({
+            id: filter.id,
+            label: filter.label,
+            onValueChange: (value) => handleFilterChange(filter.id, value),
+            options: filter.options,
+            value: filterValues[filter.id] ?? null,
+          }))}
+          search={
+            search
+              ? {
+                  label: search.placeholder,
+                  onValueChange: (value) => {
+                    setQuery(value);
+                    setPage(1);
+                  },
+                  placeholder: search.placeholder,
+                  value: query,
+                }
+              : undefined
+          }
         />
       )}
 
@@ -381,64 +390,6 @@ export function DataTable<T>({
         />
       )}
     </div>
-  );
-}
-
-function DataTableToolbar<T>({
-  filters,
-  filterValues,
-  onFilterChange,
-  onQueryChange,
-  query,
-  search,
-}: {
-  filters: ReadonlyArray<DataTableFilter<T>>;
-  filterValues: Record<string, string | null>;
-  onFilterChange: (filterId: string, value: string | null) => void;
-  onQueryChange: (query: string) => void;
-  query: string;
-  search: DataTableProps<T>["search"];
-}) {
-  return (
-    <FieldGroup className="flex flex-col gap-3 md:flex-row md:items-center">
-      {search && (
-        <Field className="md:max-w-sm">
-          <InputGroup>
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-            <InputGroupInput
-              aria-label={search.placeholder}
-              onChange={(event) => onQueryChange(event.target.value)}
-              placeholder={search.placeholder}
-              value={query}
-            />
-          </InputGroup>
-        </Field>
-      )}
-      {filters.map((filter) => (
-        <Field key={filter.id} className="md:w-44">
-          <Select
-            items={filter.options}
-            onValueChange={(value) => onFilterChange(filter.id, value)}
-            value={filterValues[filter.id] ?? null}
-          >
-            <SelectTrigger aria-label={`${filter.label}で絞り込み`}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent alignItemWithTrigger={false}>
-              <SelectGroup>
-                {filter.options.map((option) => (
-                  <SelectItem key={option.value ?? "all"} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-      ))}
-    </FieldGroup>
   );
 }
 
