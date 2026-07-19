@@ -86,6 +86,7 @@ const LOADING_ROW_IDS = [
 export interface DataTableColumn<T> {
   align?: "left" | "right";
   cell: (row: T) => ReactNode;
+  hideInCard?: boolean;
   id: string;
   label: string;
   sortValue?: (row: T) => DataTableSortValue;
@@ -103,7 +104,7 @@ export interface DataTableFilter<T> {
 
 export interface DataTableDetail<T> {
   content: (row: T) => ReactNode;
-  description?: (row: T) => string;
+  description?: string | ((row: T) => string);
   title: (row: T) => string;
 }
 
@@ -573,12 +574,14 @@ function DataTableCards<T>({
             </CardHeader>
             <CardContent>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-                {columns.map((column) => (
-                  <div className="contents" key={column.id}>
-                    <dt className="text-muted-foreground">{column.label}</dt>
-                    <dd className="text-right">{column.cell(row)}</dd>
-                  </div>
-                ))}
+                {columns
+                  .filter((column) => !column.hideInCard)
+                  .map((column) => (
+                    <div className="contents" key={column.id}>
+                      <dt className="text-muted-foreground">{column.label}</dt>
+                      <dd className="text-right">{column.cell(row)}</dd>
+                    </div>
+                  ))}
               </dl>
             </CardContent>
             {detail && (
@@ -612,6 +615,13 @@ function DataTableDetailSheet<T>({
   open: boolean;
   row: T | null;
 }) {
+  const description =
+    row && detail.description
+      ? typeof detail.description === "function"
+        ? detail.description(row)
+        : detail.description
+      : null;
+
   return (
     <Sheet
       onOpenChange={onOpenChange}
@@ -621,9 +631,7 @@ function DataTableDetailSheet<T>({
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle>{row ? detail.title(row) : "詳細"}</SheetTitle>
-          {row && detail.description && (
-            <SheetDescription>{detail.description(row)}</SheetDescription>
-          )}
+          {description && <SheetDescription>{description}</SheetDescription>}
         </SheetHeader>
         {row && (
           <div className="flex flex-col gap-4 px-4">{detail.content(row)}</div>
