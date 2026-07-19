@@ -5,6 +5,11 @@ import {
   Loader2Icon,
 } from "lucide-react";
 import * as React from "react";
+import {
+  DataTable,
+  type DataTableColumn,
+  type DataTableFilter,
+} from "@/components/data-table";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -68,6 +73,53 @@ const orderStatusVariant: Record<string, "default" | "secondary" | "outline"> =
     処理中: "secondary",
     保留中: "outline",
   };
+
+type Order = (typeof orders)[number];
+
+const orderDataTableColumns: DataTableColumn<Order>[] = [
+  {
+    cell: (order) => <span className="font-medium">{order.id}</span>,
+    hideInCard: true,
+    id: "id",
+    label: "注文番号",
+    sortValue: (order) => order.id,
+  },
+  {
+    cell: (order) => order.customer,
+    id: "customer",
+    label: "顧客名",
+    sortValue: (order) => order.customer,
+  },
+  {
+    cell: (order) => (
+      <Badge variant={orderStatusVariant[order.status]}>{order.status}</Badge>
+    ),
+    id: "status",
+    label: "状態",
+    sortValue: (order) => order.status,
+  },
+  {
+    align: "right",
+    cell: (order) => order.amount,
+    id: "amount",
+    label: "金額",
+    sortValue: (order) => Number(order.amount.replace(/[^0-9]/g, "")),
+  },
+];
+
+const orderDataTableFilters: DataTableFilter<Order>[] = [
+  {
+    id: "status",
+    label: "状態",
+    matches: (order, value) => order.status === value,
+    options: [
+      { label: "すべての状態", value: null },
+      { label: "発送済み", value: "発送済み" },
+      { label: "処理中", value: "処理中" },
+      { label: "保留中", value: "保留中" },
+    ],
+  },
+];
 
 const teamMembers = [
   { name: "田中 花子", initials: "TH" },
@@ -138,6 +190,50 @@ export default function DataDisplaySection() {
               ))}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>DataTable&lt;T&gt;</CardTitle>
+          <CardDescription>
+            データ型、列、検索条件、詳細表示を渡して、一覧操作をまとめて提供する。
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <DataTable
+            columns={orderDataTableColumns}
+            detail={{
+              content: (order) => (
+                <dl className="flex flex-col gap-3 text-sm">
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-muted-foreground">顧客名</dt>
+                    <dd>{order.customer}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-muted-foreground">金額</dt>
+                    <dd>{order.amount}</dd>
+                  </div>
+                </dl>
+              ),
+              description: "選択した注文の基本情報を確認します。",
+              title: (order) => order.id,
+            }}
+            filters={orderDataTableFilters}
+            getRowId={(order) => order.id}
+            getRowLabel={(order) => order.id}
+            initialPageSize={3}
+            pageSizeOptions={[3]}
+            rows={orders}
+            search={{
+              matches: (order, query) =>
+                [order.id, order.customer]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(query),
+              placeholder: "注文番号・顧客名で検索",
+            }}
+          />
         </CardContent>
       </Card>
 

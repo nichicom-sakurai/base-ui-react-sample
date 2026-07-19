@@ -2,6 +2,7 @@ import {
   CreditCardIcon,
   FileTextIcon,
   LayoutDashboardIcon,
+  ListFilterIcon,
   SettingsIcon,
   UsersIcon,
 } from "lucide-react";
@@ -12,6 +13,7 @@ export const SCREEN_KEYS = [
   "auth",
   "dashboard",
   "list",
+  "data-table",
   "form",
   "settings",
   "status",
@@ -39,6 +41,7 @@ interface ScreenEntry {
 const AuthScreen = lazy(() => import("./auth-screen"));
 const BillingScreen = lazy(() => import("./billing-screen"));
 const DashboardScreen = lazy(() => import("./dashboard-screen"));
+const DataTableScreen = lazy(() => import("./data-table-screen"));
 const ListDetailScreen = lazy(() => import("./list-detail-screen"));
 const MemberDetailScreen = lazy(() => import("./member-detail-screen"));
 const OnboardingScreen = lazy(() => import("./onboarding-screen"));
@@ -70,6 +73,15 @@ export const SCREEN_REGISTRY: ScreenEntry[] = [
     component: ListDetailScreen,
     navLabel: "メンバー一覧",
     navIcon: UsersIcon,
+  },
+  {
+    key: "data-table",
+    title: "汎用データテーブル",
+    description:
+      "検索・フィルタ・ソート・選択・詳細 Sheet を備えた再利用可能な一覧パターン",
+    component: DataTableScreen,
+    navLabel: "データテーブル",
+    navIcon: ListFilterIcon,
   },
   {
     key: "form",
