@@ -2,6 +2,7 @@ import {
   CreditCardIcon,
   FileTextIcon,
   LayoutDashboardIcon,
+  ListChecksIcon,
   ListFilterIcon,
   SettingsIcon,
   UsersIcon,
@@ -14,6 +15,7 @@ export const SCREEN_KEYS = [
   "dashboard",
   "list",
   "data-table",
+  "advanced-data-table",
   "form",
   "settings",
   "status",
@@ -42,6 +44,9 @@ const AuthScreen = lazy(() => import("./auth-screen"));
 const BillingScreen = lazy(() => import("./billing-screen"));
 const DashboardScreen = lazy(() => import("./dashboard-screen"));
 const DataTableScreen = lazy(() => import("./data-table-screen"));
+const AdvancedDataTableScreen = lazy(
+  () => import("./advanced-data-table-screen"),
+);
 const ListDetailScreen = lazy(() => import("./list-detail-screen"));
 const MemberDetailScreen = lazy(() => import("./member-detail-screen"));
 const OnboardingScreen = lazy(() => import("./onboarding-screen"));
@@ -82,6 +87,15 @@ export const SCREEN_REGISTRY: ScreenEntry[] = [
     component: DataTableScreen,
     navLabel: "データテーブル",
     navIcon: ListFilterIcon,
+  },
+  {
+    key: "advanced-data-table",
+    title: "選択・一括操作",
+    description:
+      "範囲選択・右クリックメニュー・一括更新を備えた高度なデータテーブルパターン",
+    component: AdvancedDataTableScreen,
+    navLabel: "選択・一括操作",
+    navIcon: ListChecksIcon,
   },
   {
     key: "form",

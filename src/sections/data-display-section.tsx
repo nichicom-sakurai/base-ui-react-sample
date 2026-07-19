@@ -6,6 +6,10 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import {
+  AdvancedDataTable,
+  type AdvancedDataTableAction,
+} from "@/components/advanced-data-table";
+import {
   DataTable,
   type DataTableColumn,
   type DataTableFilter,
@@ -155,6 +159,27 @@ const deploymentSteps = [
 ];
 
 export default function DataDisplaySection() {
+  const [advancedOrders, setAdvancedOrders] = React.useState<Order[]>(orders);
+  const advancedOrderActions: AdvancedDataTableAction<Order>[] = [
+    {
+      icon: CircleCheckBigIcon,
+      id: "mark-shipped",
+      label: "発送済みにする",
+      onSelect: (selectedOrders) => {
+        const selectedOrderIds = new Set(
+          selectedOrders.map((order) => order.id),
+        );
+        setAdvancedOrders((current) =>
+          current.map((order) =>
+            selectedOrderIds.has(order.id)
+              ? { ...order, status: "発送済み" }
+              : order,
+          ),
+        );
+      },
+    },
+  ];
+
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
       <Card className="md:col-span-2">
@@ -225,6 +250,37 @@ export default function DataDisplaySection() {
             initialPageSize={3}
             pageSizeOptions={[3]}
             rows={orders}
+            search={{
+              matches: (order, query) =>
+                [order.id, order.customer]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(query),
+              placeholder: "注文番号・顧客名で検索",
+            }}
+          />
+        </CardContent>
+      </Card>
+
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>AdvancedDataTable&lt;T&gt;</CardTitle>
+          <CardDescription>
+            行クリック・Shift
+            キー・ドラッグ・右クリックで選択し、コマンドバーまたは ContextMenu
+            から一括操作を実行する。
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <AdvancedDataTable
+            actions={advancedOrderActions}
+            columns={orderDataTableColumns}
+            filters={orderDataTableFilters}
+            getRowId={(order) => order.id}
+            getRowLabel={(order) => order.id}
+            initialPageSize={3}
+            pageSizeOptions={[3]}
+            rows={advancedOrders}
             search={{
               matches: (order, query) =>
                 [order.id, order.customer]
