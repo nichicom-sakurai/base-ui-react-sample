@@ -14,6 +14,7 @@ import {
   type DataTableColumn,
   type DataTableFilter,
 } from "@/components/data-table";
+import { FilterToolbar } from "@/components/filter-toolbar";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -80,6 +81,13 @@ const orderStatusVariant: Record<string, "default" | "secondary" | "outline"> =
 
 type Order = (typeof orders)[number];
 
+const ORDER_STATUS_FILTER_OPTIONS = [
+  { label: "すべての状態", value: null },
+  { label: "発送済み", value: "発送済み" },
+  { label: "処理中", value: "処理中" },
+  { label: "保留中", value: "保留中" },
+];
+
 const orderDataTableColumns: DataTableColumn<Order>[] = [
   {
     cell: (order) => <span className="font-medium">{order.id}</span>,
@@ -116,12 +124,7 @@ const orderDataTableFilters: DataTableFilter<Order>[] = [
     id: "status",
     label: "状態",
     matches: (order, value) => order.status === value,
-    options: [
-      { label: "すべての状態", value: null },
-      { label: "発送済み", value: "発送済み" },
-      { label: "処理中", value: "処理中" },
-      { label: "保留中", value: "保留中" },
-    ],
+    options: ORDER_STATUS_FILTER_OPTIONS,
   },
 ];
 
@@ -160,6 +163,18 @@ const deploymentSteps = [
 
 export default function DataDisplaySection() {
   const [advancedOrders, setAdvancedOrders] = React.useState<Order[]>(orders);
+  const [toolbarQuery, setToolbarQuery] = React.useState("");
+  const [toolbarStatus, setToolbarStatus] = React.useState<string | null>(null);
+  const filteredToolbarOrders = orders.filter((order) => {
+    const matchesQuery = [order.id, order.customer]
+      .join(" ")
+      .toLocaleLowerCase()
+      .includes(toolbarQuery.toLocaleLowerCase());
+    const matchesStatus =
+      toolbarStatus === null || order.status === toolbarStatus;
+
+    return matchesQuery && matchesStatus;
+  });
   const advancedOrderActions: AdvancedDataTableAction<Order>[] = [
     {
       icon: CircleCheckBigIcon,
@@ -215,6 +230,37 @@ export default function DataDisplaySection() {
               ))}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>FilterToolbar</CardTitle>
+          <CardDescription>
+            一覧やカード表示の検索・絞り込みを、DataTable から独立して使える。
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <FilterToolbar
+            filters={[
+              {
+                id: "status",
+                label: "状態",
+                onValueChange: setToolbarStatus,
+                options: ORDER_STATUS_FILTER_OPTIONS,
+                value: toolbarStatus,
+              },
+            ]}
+            search={{
+              label: "注文番号・顧客名で検索",
+              onValueChange: setToolbarQuery,
+              placeholder: "注文番号・顧客名で検索",
+              value: toolbarQuery,
+            }}
+          />
+          <p className="text-sm text-muted-foreground">
+            {filteredToolbarOrders.length}件の注文が条件に一致しています。
+          </p>
         </CardContent>
       </Card>
 
