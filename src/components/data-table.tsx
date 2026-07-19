@@ -6,7 +6,13 @@ import {
   SearchIcon,
   TriangleAlertIcon,
 } from "lucide-react";
-import { type ReactNode, useMemo, useState } from "react";
+import {
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
   type DataTableSort,
@@ -108,6 +114,28 @@ export interface DataTableDetail<T> {
   title: (row: T) => string;
 }
 
+export interface DataTableRowInteractionContext {
+  pageRowIds: readonly string[];
+}
+
+export interface DataTableRowInteractions<T> {
+  onContextMenu?: (
+    event: MouseEvent<HTMLTableRowElement>,
+    row: T,
+    context: DataTableRowInteractionContext,
+  ) => void;
+  onPointerDown?: (
+    event: PointerEvent<HTMLTableRowElement>,
+    row: T,
+    context: DataTableRowInteractionContext,
+  ) => void;
+  onPointerEnter?: (
+    event: PointerEvent<HTMLTableRowElement>,
+    row: T,
+    context: DataTableRowInteractionContext,
+  ) => void;
+}
+
 export type DataTableState =
   | {
       description?: string;
@@ -132,6 +160,7 @@ export interface DataTableProps<T> {
   initialPageSize?: number;
   onSelectedRowIdsChange?: (selectedRowIds: Set<string>) => void;
   pageSizeOptions?: readonly number[];
+  rowInteractions?: DataTableRowInteractions<T>;
   rows: readonly T[];
   search?: {
     matches: (row: T, normalizedQuery: string) => boolean;
@@ -152,6 +181,7 @@ export function DataTable<T>({
   initialPageSize = DEFAULT_PAGE_SIZE,
   onSelectedRowIdsChange,
   pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  rowInteractions,
   rows,
   search,
   selectedRowIds: selectedRowIdsProp,
@@ -309,6 +339,8 @@ export function DataTable<T>({
           onToggleSelection={(rowId) =>
             commitSelection(toggleDataTableRowSelection(selectedRowIds, rowId))
           }
+          pageRowIds={pageRowIds}
+          rowInteractions={rowInteractions}
           rows={pageData.items}
           selectedRowIds={selectedRowIds}
           sort={sort}
@@ -417,6 +449,8 @@ function DataTableTable<T>({
   onSort,
   onTogglePageSelection,
   onToggleSelection,
+  pageRowIds,
+  rowInteractions,
   rows,
   selectedRowIds,
   sort,
@@ -431,6 +465,8 @@ function DataTableTable<T>({
   onSort: (columnId: string) => void;
   onTogglePageSelection: (selected: boolean) => void;
   onToggleSelection: (rowId: string) => void;
+  pageRowIds: readonly string[];
+  rowInteractions: DataTableRowInteractions<T> | undefined;
   rows: readonly T[];
   selectedRowIds: ReadonlySet<string>;
   sort: DataTableSort | null;
@@ -502,6 +538,15 @@ function DataTableTable<T>({
             <TableRow
               data-state={selectedRowIds.has(rowId) ? "selected" : undefined}
               key={rowId}
+              onContextMenu={(event) =>
+                rowInteractions?.onContextMenu?.(event, row, { pageRowIds })
+              }
+              onPointerDown={(event) =>
+                rowInteractions?.onPointerDown?.(event, row, { pageRowIds })
+              }
+              onPointerEnter={(event) =>
+                rowInteractions?.onPointerEnter?.(event, row, { pageRowIds })
+              }
             >
               <TableCell>
                 <Checkbox
