@@ -1,5 +1,7 @@
+import { ThemeProvider } from "next-themes";
 import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { ThemeMenu } from "@/components/theme-menu";
 import { Toaster } from "@/components/ui/sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -211,12 +213,20 @@ function App() {
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-background">
-        <div className="flex justify-center border-b p-4">
+        <header className="grid grid-cols-[1fr_auto_1fr] items-center border-b p-4">
+          <div aria-hidden="true" />
           <ToggleGroup value={[route.mode]} onValueChange={handleModeChange}>
             <ToggleGroupItem value="components">コンポーネント</ToggleGroupItem>
             <ToggleGroupItem value="screens">画面パターン</ToggleGroupItem>
           </ToggleGroup>
-        </div>
+          {route.mode === "components" || route.screenKey === null ? (
+            <div className="justify-self-end">
+              <ThemeMenu />
+            </div>
+          ) : (
+            <div aria-hidden="true" />
+          )}
+        </header>
 
         {route.mode === "components" ? (
           <main className="p-8">
@@ -280,6 +290,13 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      storageKey="base-ui-react-sample-theme"
+    >
+      <App />
+    </ThemeProvider>
   </StrictMode>,
 );
