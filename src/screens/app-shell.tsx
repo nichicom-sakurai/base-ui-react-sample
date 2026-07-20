@@ -1,6 +1,7 @@
 import { BellIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Fragment, useEffect, useState } from "react";
+import { ThemeMenu } from "@/components/theme-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -235,6 +236,7 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2">
+            <ThemeMenu />
             <Button
               variant="outline"
               size="sm"
